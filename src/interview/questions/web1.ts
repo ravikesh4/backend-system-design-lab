@@ -105,7 +105,7 @@ export const web1: DesignQuestion[] = [
     ],
     notes: ['41 bits time | 10 bits machine | 12 bits sequence', '4,096 ids per ms per machine', '~69 years per epoch', 'UUIDv7 when 128 bits are fine', 'Handle clock going backwards'],
     labs: ['unique-ids', 'sql-indexes', 'sharding'],
-    sources: [['Twitter: announcing Snowflake', 'https://blog.x.com/engineering/en_us/a/2010/announcing-snowflake']],
+    sources: [['Twitter Snowflake (archived source and design notes)', 'https://github.com/twitter-archive/snowflake']],
   },
   {
     id: 'kv-store',

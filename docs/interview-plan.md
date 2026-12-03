@@ -94,8 +94,8 @@ Status: ☐ to do · ◐ in progress · ☑ done. Commit after each group.
 - ☑ T10 Practice mode.
 - ☑ T11 Flashcards.
 - ☑ T12 New labs with explanations and Q&A (11 labs, 2 categories).
-- ☐ T13 New studio blocks and 12 new examples, linked to questions.
+- ☑ T13 New studio blocks and 12 new examples, linked to questions.
 - ☐ T14 Cloud Q&A: per category and generated per service.
-- ☐ T15 Studio About tab links to the interview walkthrough.
+- ☑ T15 Studio About tab links to the interview walkthrough.
 - ☐ T16 Checks: smoke (coverage, completeness, links), browser pass, build.
 - ☐ T17 README and docs.

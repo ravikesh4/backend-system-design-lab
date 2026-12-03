@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { parseStep } from "../cloud/flow";
+import { QUESTIONS as DESIGN_QUESTIONS } from "../interview/questions";
 import type { Snapshot, Trace } from "../engine/types";
 import { Caption, PlayerBar, Timeline } from "../ui/Controls";
 import {
@@ -1785,6 +1786,11 @@ function About({
             </span>
           </div>
           <p className="small-p">{template.summary}</p>
+          {DESIGN_QUESTIONS.filter((q) => q.template === template.id).map((q) => (
+            <a key={q.id} className="btn iv-link" href={`#/interview/q/${q.id}`}>
+              🎤 Interview walkthrough: {q.title}
+            </a>
+          ))}
           <h4>How it works</h4>
           {template.story.map((s, k) => (
             <p key={k} className="story">

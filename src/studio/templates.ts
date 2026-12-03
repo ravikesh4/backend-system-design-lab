@@ -1,5 +1,6 @@
 import { blockOf } from './blocks';
 import type { DEdge, DNode, Design, Traffic } from './sim';
+import { MORE_TEMPLATES } from "./templates2";
 
 export interface Journey {
   name: string;
@@ -334,6 +335,8 @@ export const TEMPLATES: Template[] = [
     ],
   },
 ];
+
+TEMPLATES.push(...MORE_TEMPLATES);
 
 export function templateDesign(t: Template): Design {
   return { name: t.name, nodes: structuredClone(t.nodes), edges: structuredClone(t.edges), traffic: { ...t.traffic } };
