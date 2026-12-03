@@ -1,5 +1,6 @@
 import type { Lab, NodeDef, Snapshot } from '../engine/types';
 import { COMPONENTS } from '../labs/explain/components';
+import { QAList } from './QA';
 
 /** Text for one diagram node: the lab-specific role if there is one, else the generic description of its kind. */
 export function describeNode(lab: Lab, node: NodeDef): { title: string; kind: string; role?: string; text: string } {
@@ -95,6 +96,7 @@ export function Explanation({ lab, snap }: { lab: Lab; snap: Snapshot }) {
           )}
         </div>
       </div>
+      {ex?.interview && <QAList items={ex.interview} id="interview" />}
     </section>
   );
 }

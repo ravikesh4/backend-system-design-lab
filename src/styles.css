@@ -2015,3 +2015,86 @@ kbd {
     max-height: none;
   }
 }
+/* ---------- interview Q&A ---------- */
+.qa {
+  margin-top: 16px;
+  background: var(--panel);
+  border: 1px solid #2b3d68;
+  border-radius: 12px;
+  padding: 12px 16px;
+}
+.qa-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.qa-head h3 {
+  margin: 0;
+  font-size: 15px;
+}
+.qa-intro {
+  margin: 6px 0 0;
+}
+.qa-list {
+  margin: 10px 0 0;
+  padding-left: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.qa-item::marker {
+  color: var(--muted);
+}
+.qa-q {
+  display: flex;
+  width: 100%;
+  gap: 8px;
+  align-items: center;
+  text-align: left;
+  white-space: normal;
+  background: var(--panel2);
+  border: 1px solid #1c2945;
+  font-weight: 600;
+}
+.qa-item.open .qa-q {
+  border-color: #3b5182;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.qa-text {
+  flex: 1;
+}
+.qa-toggle {
+  font-size: 12px;
+  color: #93c5fd;
+  font-weight: 500;
+}
+.chip.qa-deep {
+  color: #f9a8d4;
+  border-color: #7a2156;
+  background: #2a0a1d;
+  white-space: nowrap;
+}
+.qa-a {
+  border: 1px solid #3b5182;
+  border-top: 0;
+  border-radius: 0 0 8px 8px;
+  padding: 8px 12px;
+  background: #0b1324;
+  font-size: 13.5px;
+  color: #dbe3f0;
+}
+.qa-a p {
+  margin: 0 0 6px;
+}
+.qa-points {
+  font-size: 12.5px;
+  color: #b8c4da;
+}
+.qa-points ul {
+  margin: 2px 0 0;
+  padding-left: 18px;
+  font-family: var(--mono);
+  font-size: 12px;
+}

@@ -149,6 +149,11 @@ export function LabView({ lab, headerExtra, info }: { lab: Lab; headerExtra?: Re
           <button className="read-btn" onClick={() => document.getElementById('explain')?.scrollIntoView({ behavior: 'smooth' })} title="Jump to the full explanation">
             📖 How it works
           </button>
+          {lab.explain?.interview && (
+            <button className="read-btn" onClick={() => document.getElementById("interview")?.scrollIntoView({ behavior: "smooth" })} title="Jump to interview questions about this topic">
+              🎤 Interview Q&amp;A
+            </button>
+          )}
           <div className="clock" title="Lab clock. TTLs and timers use it.">
             🕒 {clockTime(now)}
           </div>

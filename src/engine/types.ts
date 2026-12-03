@@ -1,7 +1,17 @@
-import type { Tracer } from './tracer';
+import type { Tracer } from "./tracer";
 
 /** Colour family of a packet, node badge or panel item. */
-export type Tone = 'req' | 'res' | 'ok' | 'err' | 'warn' | 'cache' | 'db' | 'event' | 'info' | 'secure';
+export type Tone =
+  | "req"
+  | "res"
+  | "ok"
+  | "err"
+  | "warn"
+  | "cache"
+  | "db"
+  | "event"
+  | "info"
+  | "secure";
 
 /** A box on the diagram. x and y are percentages of the canvas (0..100). */
 export interface NodeDef {
@@ -70,12 +80,17 @@ interface PanelBase {
 }
 
 export type Panel =
-  | (PanelBase & { kind: 'table'; columns: string[]; rows: Cell[][]; keys?: string[] })
-  | (PanelBase & { kind: 'kv'; entries: KvEntry[] })
-  | (PanelBase & { kind: 'list'; items: ListItem[] })
-  | (PanelBase & { kind: 'stats'; items: StatItem[] })
-  | (PanelBase & { kind: 'code'; text: string })
-  | (PanelBase & { kind: 'bars'; items: BarItem[] });
+  | (PanelBase & {
+      kind: "table";
+      columns: string[];
+      rows: Cell[][];
+      keys?: string[];
+    })
+  | (PanelBase & { kind: "kv"; entries: KvEntry[] })
+  | (PanelBase & { kind: "list"; items: ListItem[] })
+  | (PanelBase & { kind: "stats"; items: StatItem[] })
+  | (PanelBase & { kind: "code"; text: string })
+  | (PanelBase & { kind: "bars"; items: BarItem[] });
 
 /** What a lab returns from view(): its state panels and node badges. */
 export interface View {
@@ -131,7 +146,7 @@ export interface Trace {
 export interface Field {
   name: string;
   label: string;
-  type?: 'text' | 'number' | 'select' | 'textarea';
+  type?: "text" | "number" | "select" | "textarea";
   options?: string[];
   default?: string;
   placeholder?: string;
@@ -151,7 +166,7 @@ export interface Action<W> {
   id: string;
   label: string;
   fields?: Field[];
-  kind?: 'primary' | 'danger' | 'ghost';
+  kind?: "primary" | "danger" | "ghost";
   hint?: string;
   run: (t: Tracer, w: W, input: Input, ctx: Ctx) => void | Promise<void>;
 }
@@ -170,6 +185,19 @@ export interface Explain {
   terms: Record<string, string>;
   /** Role of specific diagram nodes in this lab (node id → text). */
   parts?: Record<string, string>;
+  /** Interview questions about this topic, with model answers. */
+  interview?: InterviewQA[];
+}
+
+/** One interview question with a model answer. */
+export interface InterviewQA {
+  q: string;
+  /** Model answer, in the words you would say out loud. */
+  a: string;
+  /** Short points worth writing down or drawing. */
+  points?: string[];
+  /** basic: expected from everyone; deep: a senior follow-up. */
+  level?: "basic" | "deep";
 }
 
 export interface Lab<W = any> {

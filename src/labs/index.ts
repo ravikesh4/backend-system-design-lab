@@ -11,6 +11,7 @@ import { databaseExplain } from './explain/databases';
 import { internetApiExplain } from './explain/internet-apis';
 import { securityScalingExplain } from './explain/security-scaling';
 import { systemsExplain } from './explain/systems';
+import { INTERVIEW } from './interview';
 import { infraLabs, observabilityLabs } from './infra';
 import { internetLabs } from './internet';
 import { messagingLabs } from './messaging';
@@ -39,7 +40,10 @@ const all: Lab[] = [...internetLabs, ...apiLabs, ...databaseLabs, ...databaseSca
 
 const EXPLAIN = { ...internetApiExplain, ...databaseExplain, ...cachingAuthExplain, ...securityScalingExplain, ...systemsExplain };
 
-export const labs: Lab[] = CATEGORIES.flatMap((c) => all.filter((l) => l.category === c)).map((l) => ({ ...l, explain: l.explain ?? EXPLAIN[l.id] }));
+export const labs: Lab[] = CATEGORIES.flatMap((c) => all.filter((l) => l.category === c)).map((l) => {
+  const ex = l.explain ?? EXPLAIN[l.id];
+  return { ...l, explain: ex && { ...ex, interview: ex.interview ?? INTERVIEW[l.id] } };
+});
 
 const missing = all.filter((l) => !CATEGORIES.includes(l.category));
 if (missing.length) throw new Error(`Unknown category in: ${missing.map((l) => l.id).join(', ')}`);

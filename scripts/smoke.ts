@@ -10,6 +10,7 @@ import { labs } from '../src/labs';
 import { COMPONENTS } from '../src/labs/explain/components';
 import { SERVICES } from '../src/cloud/services';
 import { checkStudio } from './smoke-studio';
+import { INTERVIEW } from '../src/labs/interview';
 
 const only = process.argv[2];
 let failures = 0;
@@ -30,6 +31,11 @@ async function exercise(lab: Lab, settings: Input, label: string) {
   if (lab.id.startsWith('cloud-')) {
     for (const nd of first.nodeDefs) if (!COMPONENTS[nd.kind]) throw new Error(`no component description for kind "${nd.kind}"`);
   } else if (!ex || !ex.what || !ex.how.length || !ex.real.length || !ex.mistakes.length || !Object.keys(ex.terms).length) throw new Error('missing or incomplete explanation');
+  if (!lab.id.startsWith('cloud-')) {
+    const iv = ex?.interview ?? [];
+    if (iv.length < 4) throw new Error(`only ${iv.length} interview questions (need 4)`);
+    for (const x of iv) if (!x.q.trim() || x.a.trim().length < 80) throw new Error(`interview answer too short: "${x.q}"`);
+  }
   for (const id of Object.keys(ex?.parts ?? {}))
     if (!first.nodeDefs.some((nd) => nd.id === id)) throw new Error(`explain.parts refers to unknown node "${id}"`);
   for (const nd of first.nodeDefs) if (!COMPONENTS[nd.kind]) throw new Error(`no component description for kind "${nd.kind}"`);
@@ -68,6 +74,10 @@ for (const lab of [...labs, ...cloudLabs]) {
     }
   }
   if (!failures) process.stdout.write('.');
+}
+for (const id of Object.keys(INTERVIEW)) if (!labs.some((l) => l.id === id)) {
+  failures++;
+  console.error(`✖ interview Q&A for unknown lab "${id}"`);
 }
 const studio = only ? null : checkStudio();
 if (studio) {
