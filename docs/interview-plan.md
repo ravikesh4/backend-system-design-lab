@@ -84,11 +84,11 @@ Status: ☐ to do · ◐ in progress · ☑ done. Commit after each group.
 - ☑ T0 Commit the existing work (`1e0ae2f`).
 - ☑ T1 Q&A type, lab-page section with hidden answers, smoke check.
 - ☑ T2 Interview Q&A for the 53 existing labs (at least 4 each).
-- ☐ T3 Interview hub route, sidebar mode, start page with study path.
-- ☐ T4 How to answer: framework, timings, scripts, what to write, levels, mistakes, rubric.
-- ☐ T5 Company notes (Amazon, Google, Meta, Microsoft, Netflix) with sources.
-- ☐ T6 Estimation: numbers to know and the calculator.
-- ☐ T7 Cheat sheets.
+- ☑ T3 Interview hub route, sidebar mode, start page with study path.
+- ☑ T4 How to answer: framework, timings, scripts, what to write, levels, mistakes, rubric.
+- ☑ T5 Company notes (Amazon, Google, Meta, Microsoft, Netflix) with sources.
+- ☑ T6 Estimation: numbers to know and the calculator.
+- ☑ T7 Cheat sheets.
 - ☐ T8 Question bank data: about 40 questions with full walkthroughs.
 - ☐ T9 Question pages (with studio link and related labs) and the bank list with filters.
 - ☐ T10 Practice mode.

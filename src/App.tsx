@@ -4,6 +4,7 @@ import { SERVICES } from "./cloud/services";
 import type { Provider } from "./cloud/types";
 import { CloudHome, CloudNav, ComparePage, ServicePage } from "./cloud/ui";
 import { CATEGORIES, labs } from "./labs";
+import { InterviewNav, InterviewView } from "./interview/Interview";
 import { Studio } from "./studio/Studio";
 import { LabView } from "./ui/LabView";
 
@@ -23,6 +24,8 @@ export function App() {
     return () => window.removeEventListener("hashchange", on);
   }, []);
 
+  const interview = path === "interview" || path.startsWith("interview/");
+  const isub = interview ? path.replace(/^interview\/?/, "") : "";
   const cloud = path === "cloud" || path.startsWith("cloud/");
   const sub = cloud ? path.replace(/^cloud\/?/, "") : "";
   const lab =
@@ -43,7 +46,8 @@ export function App() {
   );
 
   let main;
-  if (!cloud) main = <LabView key={lab.id} lab={lab} />;
+  if (interview) main = <InterviewView sub={isub} />;
+  else if (!cloud) main = <LabView key={lab.id} lab={lab} />;
   else if (sub === "studio" || sub.startsWith("studio/"))
     main = <Studio open={sub.slice(7) || undefined} />;
   else if (sub.startsWith("cat/"))
@@ -63,36 +67,45 @@ export function App() {
   return (
     <div className="app">
       <nav className="sidebar">
-        <a className="brand" href={cloud ? "#/cloud" : `#/${labs[0].id}`}>
+        <a className="brand" href={interview ? "#/interview" : cloud ? "#/cloud" : `#/${labs[0].id}`}>
           <span className="logo">🧪</span>
           <span>
             <b>Backend Lab</b>
             <small>
-              {cloud
+              {interview
+                ? "System design interview prep"
+                : cloud
                 ? `${SERVICES.length} cloud services · AWS, Azure, GCP`
                 : `${labs.length} live labs · ${topicCount} roadmap topics`}
             </small>
           </span>
         </a>
         <div className="modes">
-          <a className={cloud ? "" : "on"} href="#/cache-aside">
+          <a className={cloud || interview ? "" : "on"} href="#/cache-aside">
             🧩 Backend concepts
           </a>
           <a className={cloud ? "on" : ""} href="#/cloud">
             ☁️ Cloud services
           </a>
+          <a className={interview ? "on" : ""} href="#/interview">
+            🎤 Interview prep
+          </a>
         </div>
         <input
           className="search"
           placeholder={
-            cloud
+            interview
+              ? "Search questions: feed, chat, payments…"
+              : cloud
               ? "Search: s3, queue, kubernetes…"
               : "Search: redis, jwt, kafka…"
           }
           value={q}
           onChange={(e) => setQ(e.target.value)}
         />
-        {cloud ? (
+        {interview ? (
+          <InterviewNav sub={isub} q={q} />
+        ) : cloud ? (
           <>
             <a
               className={`studio-link${sub === "studio" || sub.startsWith("studio/") ? " on" : ""}`}
