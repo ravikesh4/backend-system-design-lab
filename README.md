@@ -6,9 +6,11 @@ diagram. You click an action, the lab runs real logic, and every message,
 query and state change is recorded so you can replay it slowly, step through
 it, or jump to any point.
 
-53 labs cover 106 topics from the
+64 labs: 53 cover 106 topics from the
 [roadmap.sh backend roadmap](https://roadmap.sh/backend) (topic list taken from
-the roadmap's source repo, `roadmaps/backend/content`).
+the roadmap's source repo, `roadmaps/backend/content`), and 11 more cover the distributed
+systems and data processing topics that system design interviews ask about. Every lab ends
+with interview questions and model answers.
 
 ## Cloud services section
 
@@ -33,9 +35,12 @@ services from Azure and Google Cloud that AWS does not have in the same form.
 Open **🧱 System Design Studio** at the top of the cloud sidebar (or `#/cloud/studio`) to
 combine services into a complete system and test it with traffic.
 
-- **Real-world examples**: static site on S3 + CloudFront, web app, Instagram/Facebook feed,
+- **25 real-world examples**: static site on S3 + CloudFront, web app, Instagram/Facebook feed,
   Netflix streaming, IRCTC Tatkal booking, shopping flash sale, Stripe/Razorpay payment gateway,
-  core banking with daily interest, Uber-style ride-hailing, WhatsApp-style chat, URL shortener.
+  core banking with daily interest, Uber-style ride-hailing, WhatsApp-style chat, URL shortener,
+  rate limiter, notification system, web crawler, search autocomplete, YouTube, Dropbox,
+  Google Docs, Yelp-style nearby search, metrics monitoring, ad click aggregation, job scheduler,
+  AI chat assistant, online code judge and gaming leaderboard.
   Each has the story of how it works, the key decisions, sources and animated request journeys.
 - **Guided setup**: answer six dropdown questions (what you build, users per day, traffic pattern,
   priority, team experience, how to run the code) and get a design sized for that traffic, with
@@ -53,6 +58,34 @@ combine services into a complete system and test it with traffic.
 The numbers come from a capacity model with rounded us-east-1 prices: good for comparing designs
 and finding bottlenecks, not for budgeting. Details and sources: [`docs/studio-spec.md`](docs/studio-spec.md).
 
+## Interview prep
+
+Switch the sidebar to **🎤 Interview prep** (or open `#/interview`) to prepare for system design
+interviews at Amazon/AWS, Google, Meta, Microsoft, Netflix and similar companies.
+
+- **Start here**: a 4-week study path and a map of every concept to the lab that demonstrates it.
+- **How to answer**: the six steps of a 45-minute interview with timings, what to do, what to say,
+  what to write on the board, what to avoid, what each level (mid, senior, staff) must show, and a
+  self-review rubric.
+- **Estimation**: latency numbers, conversions, availability nines, rough capacities, a calculator
+  that turns users into requests per second, storage, bandwidth, cache size and servers (showing
+  the arithmetic), and an availability calculator for chains of components.
+- **Cheat sheets**: choosing a data store, queue vs pub/sub vs stream, consistency models, caching,
+  recurring patterns, trade-offs, failure handling and security.
+- **Company notes**: what each company publishes about its interviews, kept separate from what
+  candidates report, with sources and links from common themes to walkthroughs.
+- **Question bank**: 36 questions (URL shortener to stock exchange) with clarifying questions,
+  requirements, computed estimates, entities and API, high-level design, deep dives with options
+  and the choice, follow-up questions and notes, linked to labs and studio examples.
+- **Practice**: a timed mock interview with a notes box per step (saved in the browser), then the
+  reference answer and the rubric.
+- **Flashcards**: every interview question from the labs, the question bank and the cloud
+  categories, with simple spaced repetition.
+- **Q&A everywhere**: every lab, every cloud service and every cloud category page ends with
+  interview questions whose answers stay hidden until you reveal them.
+
+The research, gap analysis and task list are in [`docs/interview-plan.md`](docs/interview-plan.md).
+
 ## Run it
 
 Node 20.19+ is required.
@@ -65,11 +98,11 @@ npm run dev        # http://localhost:5180
 
 Other scripts:
 
-| Command             | What it does                                                                                                                                                                                                               |
-| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `npm run build`     | Typecheck and build a static site into `dist/`                                                                                                                                                                             |
-| `npm run smoke`     | Runs every action of every backend lab and every cloud service scenario, under every select setting, in Node, and checks that nothing throws, every packet points at a real node, and every lab has a complete explanation. Also simulates every studio example and all 5,940 guided-setup answer combinations |
-| `npm run typecheck` | TypeScript only                                                                                                                                                                                                            |
+| Command             | What it does                                                                                                                                                                                                                                                                                                   |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run build`     | Typecheck and build a static site into `dist/`                                                                                                                                                                                                                                                                 |
+| `npm run smoke`     | Runs every action of every backend lab and every cloud service scenario, under every select setting, in Node, and checks that nothing throws, every packet points at a real node, and every lab has a complete explanation. Also simulates every studio example and all 5,940 guided-setup answer combinations, and checks every interview question, link and Q&A set |
+| `npm run typecheck` | TypeScript only                                                                                                                                                                                                                                                                                                |
 
 ## How to use a lab
 
@@ -236,6 +269,22 @@ order. Each lab lists the roadmap topics it demonstrates.
 | 52  | RAG: embeddings, vector search, grounded answers      | Ingest the handbook · Ask (with RAG) · Ask without RAG | RAGs, Embeddings, Vectors, How LLMs work?                             |
 | 53  | LLM tool calling (agents, MCP) and streamed responses | Ask: "Weather in Delhi? Umbrella?"                     | Function Calling, Structured Outputs, Streamed Responses, Agents, MCP |
 
+### Distributed systems and data processing (for interviews)
+
+| #   | Lab                                                      | What you can do                                                                  |
+| --- | -------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| 54  | Unique IDs: Snowflake vs auto-increment vs UUID          | Generate ids · 5,000 ids in one millisecond · clock jumps back · check the order |
+| 55  | Quorum replication: N, R, W, hinted handoff, read repair | Write · read · take a node down and back · two writes at once                    |
+| 56  | Consensus with Raft                                      | Elect a leader · write · crash the leader · crash and restore servers            |
+| 57  | Distributed locks: leases and fencing tokens             | Take and release · contend · a holder pauses past its lease                      |
+| 58  | Two-phase commit                                         | Commit · a participant votes no · coordinator crashes after prepare · recover    |
+| 59  | Multi-region and disaster recovery: RPO and RTO          | Normal writes · backup · region A fails · fail back                              |
+| 60  | Collaborative editing: last-writer-wins vs OT            | Both edit at once (three scenarios)                                              |
+| 61  | Bloom filter and Count-Min sketch                        | Add URLs · check · measure false positives · count heavy hitters                 |
+| 62  | Stream processing: windows, late events, exactly-once    | Send clicks · a late click · redelivery after a crash · advance time             |
+| 63  | Geospatial index (geohash)                               | Add drivers · find drivers near the rider                                        |
+| 64  | Storage engines: B-tree vs LSM tree                      | Write · read · delete · compact                                                  |
+
 ### Roadmap topics not covered
 
 These do not have a meaningful live backend flow to animate, so they are left
@@ -255,9 +304,10 @@ backend-lab/
 │   ├── ui/                # Diagram (SVG + animation), player, panels, timeline, lab page
 │   ├── cloud/             # cloud services: catalog data, flow language, hands-on labs, pages
 │   ├── studio/            # System Design Studio: blocks, traffic model, examples, guide, editor
+│   ├── interview/         # interview prep: framework, estimation, cheat sheets, question bank, practice
 │   └── labs/              # one file per category; each lab = nodes + world + actions + view
 │       └── explain/       # long-form explanations per lab + what each component kind is
-└── scripts/smoke.ts       # headless test of every lab action (+ smoke-studio.ts for the studio)
+└── scripts/smoke.ts       # headless test of every lab action (+ smoke-studio.ts, smoke-interview.ts)
 ```
 
 ## Add a lab

@@ -2,6 +2,8 @@ import { CLOUD_CATEGORIES, type CloudCategory } from "./catalog";
 import { SERVICES } from "./services";
 import type { CloudService, Fit, Provider, Status } from "./types";
 import { LabView } from "../ui/LabView";
+import { QAList } from "../ui/QA";
+import { CATEGORY_QA, serviceQA } from "./interview";
 
 const FIT_TEXT: Record<Fit, string> = {
   g: "great fit",
@@ -130,6 +132,7 @@ function ServiceInfo({ s }: { s: CloudService }) {
     (x) => x.cat === s.cat && x.id !== s.id && x.status !== "retired",
   ).slice(0, 12);
   return (
+    <>
     <section className="learn" id="explain">
       <h3>📖 {s.name}: when to use it and what to use instead</h3>
       <p className="ex-what">{s.what}</p>
@@ -267,6 +270,8 @@ function ServiceInfo({ s }: { s: CloudService }) {
         </div>
       </div>
     </section>
+    <QAList items={serviceQA(s)} id="interview" title={`🎤 Interview questions: ${s.name}`} intro="Built from this page: when to use it, when not, how it scales, alternatives, pricing and equivalents. The category compare page has broader questions." />
+    </>
   );
 }
 
@@ -364,6 +369,7 @@ export function ComparePage({ cat }: { cat: CloudCategory }) {
           </table>
         </div>
       </div>
+      <QAList items={CATEGORY_QA[cat.id] ?? []} id="interview" title={`🎤 Interview questions: ${cat.name}`} />
     </div>
   );
 }

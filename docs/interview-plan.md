@@ -95,7 +95,49 @@ Status: ☐ to do · ◐ in progress · ☑ done. Commit after each group.
 - ☑ T11 Flashcards.
 - ☑ T12 New labs with explanations and Q&A (11 labs, 2 categories).
 - ☑ T13 New studio blocks and 12 new examples, linked to questions.
-- ☐ T14 Cloud Q&A: per category and generated per service.
+- ☑ T14 Cloud Q&A: per category and generated per service.
 - ☑ T15 Studio About tab links to the interview walkthrough.
-- ☐ T16 Checks: smoke (coverage, completeness, links), browser pass, build.
-- ☐ T17 README and docs.
+- ☑ T16 Checks: smoke (coverage, completeness, links), browser pass, build.
+- ☑ T17 README and docs.
+
+## What was built
+
+| Area | Result |
+|---|---|
+| Lab Q&A | 256 interview questions with model answers and "write down" points across all 64 labs (at least 4 each), answers hidden until revealed |
+| New labs | 11: unique IDs, quorum replication, Raft, distributed locks + fencing, two-phase commit, multi-region DR, collaborative editing (OT), Bloom filter + Count-Min sketch, stream processing, geohash index, B-tree vs LSM tree |
+| Interview hub | `#/interview`: start page (4-week path, concept map), how to answer (6 steps with timings, scripts, levels, mistakes, rubric), estimation (numbers + calculator + availability), 8 cheat sheets, company notes (published vs reported, with sources) |
+| Question bank | 36 questions with full walkthroughs; computed estimates; links to labs, cloud pages and studio examples |
+| Practice | Timed mock per question, notes per step saved locally, reference answers, rubric |
+| Flashcards | 390 cards (lab, question and cloud category Q&A) with spaced repetition |
+| Studio | 14 new examples (25 total) for classic questions; time-series and vector blocks; About tab links to walkthroughs |
+| Cloud Q&A | 49 handwritten questions across 20 categories on compare pages; about 1,380 generated from each service's data on service pages |
+
+Commits: `1e0ae2f` (existing work), `2998aa1` (lab Q&A), `3aacc33` (hub), `52c115f` (question bank,
+practice, flashcards), `95e5736` (new labs), `764b6ce` (studio examples), and a final commit for
+cloud Q&A, checks and docs.
+
+## Checks
+
+- `npm run smoke`: every lab action under every setting; every lab has 4+ Q&A with real answers;
+  every question is complete (clarify, requirements, design, deep dives with 2+ options, follow-ups,
+  notes) and links only to existing labs, services and studio examples; concept map and company
+  theme links resolve; cheat sheet rows match headers; every cloud category has 2+ Q&A and every
+  service 2+ generated questions; every studio example handles its own traffic with no overlapping
+  blocks; all 5,940 guided-setup combinations.
+- Browser (puppeteer): every lab's actions (64 labs, 196 clicks), every cloud page and scenario,
+  every studio example and journey, the editor interactions, every question page, practice
+  (timer, notes saved across reload, reference, rubric), flashcards and cloud Q&A sections. No
+  console errors.
+- Every source link was opened: 48 return 200; the remaining ones block automated requests and
+  were confirmed manually or replaced.
+
+## Limits
+
+- Company notes describe published guidance and candidate reports; formats change by team and
+  level, so confirm with the recruiter.
+- Model answers are strong starting points, not scripts: interviewers reward reasoning about the
+  specific requirements they give you.
+- Generated cloud questions reuse each service page's data; the handwritten category questions
+  are the broader ones.
+- The JavaScript bundle is about 1.5 MB (540 KB gzipped) because all content ships in one chunk.

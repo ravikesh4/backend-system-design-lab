@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
+import { CLOUD_CATEGORIES } from '../cloud/catalog';
+import { CATEGORY_QA } from '../cloud/interview';
 import { SERVICES } from '../cloud/services';
 import type { InterviewQA } from '../engine/types';
 import { labs } from '../labs';
@@ -453,6 +455,7 @@ export function allCards(extra: Card[] = []): Card[] {
   const out: Card[] = [];
   for (const l of labs) (l.explain?.interview ?? []).forEach((qa, k) => out.push({ key: `lab:${l.id}:${k}`, deck: `Labs · ${l.category}`, source: l.title, href: `#/${l.id}`, qa }));
   for (const q of QUESTIONS) q.followUps.forEach((qa, k) => out.push({ key: `q:${q.id}:${k}`, deck: 'Design questions', source: q.title, href: `#/interview/q/${q.id}`, qa }));
+  for (const c of CLOUD_CATEGORIES) (CATEGORY_QA[c.id] ?? []).forEach((qa, k) => out.push({ key: `cloud:${c.id}:${k}`, deck: 'Cloud services', source: c.name, href: `#/cloud/cat/${c.id}`, qa }));
   return [...out, ...extra];
 }
 

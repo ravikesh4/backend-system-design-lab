@@ -9,6 +9,7 @@ import type { Input, Lab } from '../src/engine/types';
 import { labs } from '../src/labs';
 import { COMPONENTS } from '../src/labs/explain/components';
 import { SERVICES } from '../src/cloud/services';
+import { checkInterview } from './smoke-interview';
 import { checkStudio } from './smoke-studio';
 import { INTERVIEW } from '../src/labs/interview';
 
@@ -80,10 +81,16 @@ for (const id of Object.keys(INTERVIEW)) if (!labs.some((l) => l.id === id)) {
   console.error(`✖ interview Q&A for unknown lab "${id}"`);
 }
 const studio = only ? null : checkStudio();
+const iv = only ? null : checkInterview();
+if (iv) {
+  for (const x of iv.failures.slice(0, 40)) console.error(`✖ interview: ${x}`);
+  failures += iv.failures.length;
+}
 if (studio) {
   for (const f of [...new Set([...studio.failures, ...studio.guidedWithErrors])].slice(0, 40)) console.error(`✖ studio: ${f}`);
   failures += studio.failures.length + studio.guidedWithErrors.length;
 }
 console.log(`\n${labs.length} backend labs + ${cloudLabs.length} cloud services, ${runs} action runs, ${steps} steps, ${failures} failures`);
 if (studio) console.log(`studio: ${studio.designs} designs simulated (${studio.guided} guided-setup answer combinations), ${studio.traces} animations, ${studio.steps} steps`);
+if (iv) console.log(`interview: ${iv.questions} design questions, ${iv.labQA} lab Q&A, ${iv.cloudQA} cloud Q&A`);
 process.exit(failures ? 1 : 0);
