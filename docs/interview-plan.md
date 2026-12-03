@@ -89,10 +89,10 @@ Status: ☐ to do · ◐ in progress · ☑ done. Commit after each group.
 - ☑ T5 Company notes (Amazon, Google, Meta, Microsoft, Netflix) with sources.
 - ☑ T6 Estimation: numbers to know and the calculator.
 - ☑ T7 Cheat sheets.
-- ☐ T8 Question bank data: about 40 questions with full walkthroughs.
-- ☐ T9 Question pages (with studio link and related labs) and the bank list with filters.
-- ☐ T10 Practice mode.
-- ☐ T11 Flashcards.
+- ☑ T8 Question bank data: about 40 questions with full walkthroughs.
+- ☑ T9 Question pages (with studio link and related labs) and the bank list with filters.
+- ☑ T10 Practice mode.
+- ☑ T11 Flashcards.
 - ☐ T12 New labs with explanations and Q&A (11 labs, 2 categories).
 - ☐ T13 New studio blocks and 12 new examples, linked to questions.
 - ☐ T14 Cloud Q&A: per category and generated per service.

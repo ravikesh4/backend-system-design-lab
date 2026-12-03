@@ -46,7 +46,7 @@ export function App() {
   );
 
   let main;
-  if (interview) main = <InterviewView sub={isub} />;
+  if (interview) main = <InterviewView sub={isub} q={q} />;
   else if (!cloud) main = <LabView key={lab.id} lab={lab} />;
   else if (sub === "studio" || sub.startsWith("studio/"))
     main = <Studio open={sub.slice(7) || undefined} />;
