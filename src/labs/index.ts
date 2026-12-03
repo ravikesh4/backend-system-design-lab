@@ -1,0 +1,45 @@
+import type { Lab } from '../engine/types';
+import { aiLabs } from './ai';
+import { apiLabs } from './apis';
+import { architectureLabs } from './architecture';
+import { authLabs } from './auth';
+import { cachingLabs } from './caching';
+import { databaseScaleLabs } from './databases-scale';
+import { databaseLabs } from './databases';
+import { cachingAuthExplain } from './explain/caching-auth';
+import { databaseExplain } from './explain/databases';
+import { internetApiExplain } from './explain/internet-apis';
+import { securityScalingExplain } from './explain/security-scaling';
+import { systemsExplain } from './explain/systems';
+import { infraLabs, observabilityLabs } from './infra';
+import { internetLabs } from './internet';
+import { messagingLabs } from './messaging';
+import { realtimeSearchLabs } from './realtime-search';
+import { scalingLabs } from './scaling';
+import { securityLabs } from './security';
+
+/** Categories in the order of the roadmap.sh backend roadmap. */
+export const CATEGORIES = [
+  'Internet',
+  'APIs',
+  'Databases',
+  'Caching',
+  'Authentication',
+  'Web security',
+  'Scaling & reliability',
+  'Architecture',
+  'Messaging',
+  'Real-time & search',
+  'Web servers & DevOps',
+  'Observability',
+  'AI in the backend',
+];
+
+const all: Lab[] = [...internetLabs, ...apiLabs, ...databaseLabs, ...databaseScaleLabs, ...cachingLabs, ...authLabs, ...securityLabs, ...scalingLabs, ...architectureLabs, ...messagingLabs, ...realtimeSearchLabs, ...infraLabs, ...observabilityLabs, ...aiLabs];
+
+const EXPLAIN = { ...internetApiExplain, ...databaseExplain, ...cachingAuthExplain, ...securityScalingExplain, ...systemsExplain };
+
+export const labs: Lab[] = CATEGORIES.flatMap((c) => all.filter((l) => l.category === c)).map((l) => ({ ...l, explain: l.explain ?? EXPLAIN[l.id] }));
+
+const missing = all.filter((l) => !CATEGORIES.includes(l.category));
+if (missing.length) throw new Error(`Unknown category in: ${missing.map((l) => l.id).join(', ')}`);

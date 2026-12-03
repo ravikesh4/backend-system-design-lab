@@ -1,0 +1,79 @@
+/**
+ * Runs every action of every lab under every select setting, in Node, and
+ * checks that nothing throws and every packet points at a real node.
+ * Usage: npm run smoke [-- lab-id]
+ */
+import { LabRuntime } from '../src/engine/runtime';
+import { loadSql } from '../src/engine/sim/sql';
+import type { Input, Lab } from '../src/engine/types';
+import { labs } from '../src/labs';
+import { COMPONENTS } from '../src/labs/explain/components';
+import { SERVICES } from '../src/cloud/services';
+import { checkStudio } from './smoke-studio';
+
+const only = process.argv[2];
+let failures = 0;
+let runs = 0;
+let steps = 0;
+
+function defaults(fields: { name: string; default?: string; options?: string[] }[] = []): Input {
+  return Object.fromEntries(fields.map((f) => [f.name, f.default ?? f.options?.[0] ?? '']));
+}
+
+async function exercise(lab: Lab, settings: Input, label: string) {
+  const rt = new LabRuntime(lab);
+  Object.assign(rt.settings, settings);
+  await rt.init();
+  if (!rt.ready) throw new Error(`init failed: ${rt.error}`);
+  const first = rt.snapshot();
+  const ex = lab.explain;
+  if (lab.id.startsWith('cloud-')) {
+    for (const nd of first.nodeDefs) if (!COMPONENTS[nd.kind]) throw new Error(`no component description for kind "${nd.kind}"`);
+  } else if (!ex || !ex.what || !ex.how.length || !ex.real.length || !ex.mistakes.length || !Object.keys(ex.terms).length) throw new Error('missing or incomplete explanation');
+  for (const id of Object.keys(ex?.parts ?? {}))
+    if (!first.nodeDefs.some((nd) => nd.id === id)) throw new Error(`explain.parts refers to unknown node "${id}"`);
+  for (const nd of first.nodeDefs) if (!COMPONENTS[nd.kind]) throw new Error(`no component description for kind "${nd.kind}"`);
+  for (let round = 0; round < 2; round++) {
+    for (const a of lab.actions) {
+      const tr = await rt.run(a, defaults(a.fields));
+      runs++;
+      steps += tr.steps.length;
+      for (const [k, s] of tr.steps.entries()) {
+        if (s.caption.startsWith('Lab error')) throw new Error(`${a.id}: ${s.caption}`);
+        const ids = new Set(s.snap.nodeDefs.map((nd) => nd.id));
+        for (const p of s.packets)
+          for (const id of [p.from, p.to]) if (!ids.has(id)) throw new Error(`${a.id} step ${k + 1}: unknown node "${id}"`);
+        for (const id of s.at) if (!ids.has(id)) throw new Error(`${a.id} step ${k + 1}: unknown work node "${id}"`);
+      }
+      rt.tick();
+    }
+  }
+  void label;
+}
+
+await loadSql();
+const cloudLabs = SERVICES.map((s) => s.lab);
+for (const lab of [...labs, ...cloudLabs]) {
+  if (only && lab.id !== only) continue;
+  const base = defaults(lab.settings);
+  const variants: [string, Input][] = [['defaults', base]];
+  for (const f of lab.settings ?? [])
+    for (const o of (f.type === 'select' ? f.options ?? [] : []).slice(1)) variants.push([`${f.name}=${o}`, { ...base, [f.name]: o }]);
+  for (const [label, s] of variants) {
+    try {
+      await exercise(lab, s, label);
+    } catch (e) {
+      failures++;
+      console.error(`✖ ${lab.id} [${label}]: ${e instanceof Error ? e.message : e}`);
+    }
+  }
+  if (!failures) process.stdout.write('.');
+}
+const studio = only ? null : checkStudio();
+if (studio) {
+  for (const f of [...new Set([...studio.failures, ...studio.guidedWithErrors])].slice(0, 40)) console.error(`✖ studio: ${f}`);
+  failures += studio.failures.length + studio.guidedWithErrors.length;
+}
+console.log(`\n${labs.length} backend labs + ${cloudLabs.length} cloud services, ${runs} action runs, ${steps} steps, ${failures} failures`);
+if (studio) console.log(`studio: ${studio.designs} designs simulated (${studio.guided} guided-setup answer combinations), ${studio.traces} animations, ${studio.steps} steps`);
+process.exit(failures ? 1 : 0);
