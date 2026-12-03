@@ -6,6 +6,10 @@ import { authLabs } from './auth';
 import { cachingLabs } from './caching';
 import { databaseScaleLabs } from './databases-scale';
 import { databaseLabs } from './databases';
+import { bloomFilter, geoIndex, lsmTree, streamProcessing } from './data-processing';
+import { distributedLock, quorumKv, raft, uniqueIds } from './distributed';
+import { collabEditing, multiRegion, twoPhaseCommit } from './distributed2';
+import { distributedExplain } from './explain/distributed';
 import { cachingAuthExplain } from './explain/caching-auth';
 import { databaseExplain } from './explain/databases';
 import { internetApiExplain } from './explain/internet-apis';
@@ -30,15 +34,17 @@ export const CATEGORIES = [
   'Scaling & reliability',
   'Architecture',
   'Messaging',
+  'Distributed systems',
+  'Data processing',
   'Real-time & search',
   'Web servers & DevOps',
   'Observability',
   'AI in the backend',
 ];
 
-const all: Lab[] = [...internetLabs, ...apiLabs, ...databaseLabs, ...databaseScaleLabs, ...cachingLabs, ...authLabs, ...securityLabs, ...scalingLabs, ...architectureLabs, ...messagingLabs, ...realtimeSearchLabs, ...infraLabs, ...observabilityLabs, ...aiLabs];
+const all: Lab[] = [...internetLabs, ...apiLabs, ...databaseLabs, ...databaseScaleLabs, ...cachingLabs, ...authLabs, ...securityLabs, ...scalingLabs, ...architectureLabs, ...messagingLabs, ...realtimeSearchLabs, ...infraLabs, ...observabilityLabs, ...aiLabs, uniqueIds, quorumKv, raft, distributedLock, twoPhaseCommit, multiRegion, collabEditing, bloomFilter, streamProcessing, geoIndex, lsmTree];
 
-const EXPLAIN = { ...internetApiExplain, ...databaseExplain, ...cachingAuthExplain, ...securityScalingExplain, ...systemsExplain };
+const EXPLAIN = { ...internetApiExplain, ...databaseExplain, ...cachingAuthExplain, ...securityScalingExplain, ...systemsExplain, ...distributedExplain };
 
 export const labs: Lab[] = CATEGORIES.flatMap((c) => all.filter((l) => l.category === c)).map((l) => {
   const ex = l.explain ?? EXPLAIN[l.id];
