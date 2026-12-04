@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { markSeen } from '../progress/store';
 import { API_CHECKLIST, API_REVIEWS, LLD, LLD_METHOD, type ApiReview, type LldClass, type LldDesign } from '../lld/data';
 import { QUESTION } from './questions';
 import { QAList } from '../ui/QA';
@@ -163,6 +164,7 @@ function ClassDiagram({ classes }: { classes: LldClass[] }) {
 
 export function LldPage({ d }: { d: LldDesign }) {
   const [showCode, setShowCode] = useState(true);
+  useEffect(() => markSeen(`lld:${d.id}`), [d.id]);
   const q = d.question ? QUESTION.get(d.question) : undefined;
   return (
     <Page crumb="Low-level design" title={`${d.icon} Low-level design: ${d.title}`} summary={d.summary}>

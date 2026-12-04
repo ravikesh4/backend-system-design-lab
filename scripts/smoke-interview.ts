@@ -11,6 +11,8 @@ import { estimate } from '../src/interview/estimate';
 import { themeQuestion } from '../src/interview/themes';
 import { QUESTION, QUESTIONS } from '../src/interview/questions';
 import { labs } from '../src/labs';
+import { LAB_LEVEL, LAB_PREREQS, LEVELS } from '../src/progress/levels';
+import { buildPath, nextSteps } from '../src/interview/Progress';
 import { TEMPLATES } from '../src/studio/templates';
 
 export interface InterviewReport {
@@ -111,6 +113,34 @@ export function checkInterview(): InterviewReport {
     const text = [p.summary, p.trigger, p.spread, p.recovery, ...p.lessons, ...p.questions.flatMap((x) => [x.q, x.a])].join(' ');
     if (bad(text)) f.push(`${where}: text contains undefined/NaN`);
   }
+  for (const l of labs) if (!LAB_LEVEL[l.id]) f.push(`lab ${l.id}: no level in progress/levels.ts`);
+  for (const id of Object.keys(LAB_LEVEL)) if (!labIds.has(id)) f.push(`levels: unknown lab "${id}"`);
+  for (const [id, pre] of Object.entries(LAB_PREREQS)) {
+    if (!labIds.has(id)) f.push(`prerequisites: unknown lab "${id}"`);
+    for (const p of pre) {
+      if (!labIds.has(p)) f.push(`prerequisites of ${id}: unknown lab "${p}"`);
+      else if (LEVELS.indexOf(LAB_LEVEL[p]) > LEVELS.indexOf(LAB_LEVEL[id])) f.push(`prerequisite ${p} (${LAB_LEVEL[p]}) is harder than ${id} (${LAB_LEVEL[id]})`);
+    }
+  }
+  const visiting = new Set<string>();
+  const finished = new Set<string>();
+  const visit = (id: string, trail: string[]) => {
+    if (finished.has(id)) return;
+    if (visiting.has(id)) {
+      f.push(`prerequisite cycle: ${[...trail, id].join(' → ')}`);
+      return;
+    }
+    visiting.add(id);
+    for (const p of LAB_PREREQS[id] ?? []) visit(p, [...trail, id]);
+    visiting.delete(id);
+    finished.add(id);
+  };
+  for (const id of Object.keys(LAB_PREREQS)) visit(id, []);
+  const empty = { labs: new Set<string>(), questions: new Set<string>(), exercises: new Set<string>(), incidents: new Set<string>(), reviews: new Set<string>(), designs: new Set<string>(), cards: { reviewed: 0, learned: 0 } };
+  const path = buildPath(empty);
+  const first = nextSteps(path);
+  if (first.length < 6 || first.some((x) => x.level !== 'Beginner' || x.missing.length)) f.push(`progress: a new learner should get 6 ready beginner steps, got ${first.map((x) => `${x.kind}:${x.id}`).join(', ')}`);
+  for (const lv of LEVELS) if (path.filter((x) => x.level === lv).length < 15) f.push(`progress: level ${lv} has fewer than 15 items`);
   const labQA = labs.reduce((s, l) => s + (l.explain?.interview?.length ?? 0), 0);
   return { failures: f, questions: QUESTIONS.length, labQA, cloudQA, incidents: INCIDENTS.length, postmortems: POSTMORTEMS.length };
 }

@@ -7,6 +7,9 @@ import { Diagram, TONE } from './Diagram';
 import { Explanation, NodeInfo } from './Explain';
 import { Panels } from './Panels';
 import { applyAt, snapshotAt, usePlayer } from './usePlayer';
+import { labs } from '../labs';
+import { LAB_LEVEL, LAB_PREREQS, levelClass } from '../progress/levels';
+import { loadProgress, markLabTried } from '../progress/store';
 
 const runtimes = new Map<string, LabRuntime>();
 function runtimeFor(lab: Lab): LabRuntime {
@@ -16,6 +19,28 @@ function runtimeFor(lab: Lab): LabRuntime {
     runtimes.set(lab.id, rt);
   }
   return rt;
+}
+
+/** Level chip and the labs worth doing first, with a tick for ones already run. */
+function LevelLine({ id }: { id: string }) {
+  const level = LAB_LEVEL[id];
+  const tried = loadProgress().labs;
+  const pre = (LAB_PREREQS[id] ?? []).map((p) => labs.find((l) => l.id === p)).filter((l): l is (typeof labs)[number] => !!l);
+  return (
+    <div className="topics">
+      <span className={`chip ${levelClass(level)}`}>{level}</span>
+      {pre.length > 0 && <span className="muted">Do first:</span>}
+      {pre.map((l) => (
+        <a key={l.id} className="chip" href={`#/${l.id}`}>
+          {tried.has(l.id) ? '✔ ' : ''}
+          {l.title}
+        </a>
+      ))}
+      <a className="muted small pg-link" href="#/interview/progress">
+        📈 your path
+      </a>
+    </div>
+  );
 }
 
 export function LabView({ lab, headerExtra, info }: { lab: Lab; headerExtra?: ReactNode; info?: ReactNode }) {
@@ -77,6 +102,7 @@ export function LabView({ lab, headerExtra, info }: { lab: Lab; headerExtra?: Re
     setBusy(true);
     try {
       const tr = await rt.run(a, input);
+      markLabTried(lab.id);
       setTrace(tr);
       refresh();
     } finally {
@@ -143,6 +169,7 @@ export function LabView({ lab, headerExtra, info }: { lab: Lab; headerExtra?: Re
               ))}
             </div>
           )}
+          {LAB_LEVEL[lab.id] && <LevelLine id={lab.id} />}
           {headerExtra}
         </div>
         <div className="head-tools">

@@ -7,6 +7,7 @@ import { CATEGORIES, labs } from "./labs";
 import { InterviewNav, InterviewView } from "./interview/Interview";
 import { Studio } from "./studio/Studio";
 import { LabView } from "./ui/LabView";
+import { LAB_LEVEL } from "./progress/levels";
 
 const route = () => location.hash.replace(/^#\/?/, "");
 
@@ -151,6 +152,14 @@ export function App() {
                         {String(labs.indexOf(l) + 1).padStart(2, "0")}
                       </span>
                       {l.title}
+                      {LAB_LEVEL[l.id] && (
+                        <span
+                          className={`navlvl lvl-${LAB_LEVEL[l.id].toLowerCase()}`}
+                        >
+                          {" "}
+                          {LAB_LEVEL[l.id][0]}
+                        </span>
+                      )}
                     </a>
                   ))}
                 </div>

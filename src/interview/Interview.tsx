@@ -13,13 +13,16 @@ import { API_REVIEWS, LLD } from "../lld/data";
 import { ApiReviewPage, LldList, LldPage } from "./Lld";
 import { DOC_REVIEWS } from "../staff/data";
 import { StaffPage } from "./Staff";
+import { ProgressPage } from "./Progress";
 import { IncidentList, IncidentPage, Postmortems } from "./Incidents";
 import { Flashcards, Practice, QuestionBank, QuestionPage } from "./QuestionPages";
 import { Q_CATEGORIES, QUESTION, QUESTIONS } from "./questions";
 import { THEME_Q } from "./themes";
 
 const ALL_SECTIONS = [
-  ...SECTIONS,
+  SECTIONS[0],
+  { id: "progress", icon: "📈", name: "My progress" },
+  ...SECTIONS.slice(1),
   { id: "questions", icon: "❓", name: "Question bank" },
   { id: "practice", icon: "⏱", name: "Practice (timed)" },
   { id: "flashcards", icon: "🃏", name: "Flashcards" },
@@ -68,6 +71,7 @@ export function InterviewView({ sub, q }: { sub: string; q: string }) {
     const r = API_REVIEWS.find((x) => x.id === arg);
     return r ? <ApiReviewPage key={r.id} r={r} /> : <LldList />;
   }
+  if (page === "progress") return <ProgressPage />;
   if (page === "staff") return <StaffPage />;
   if (page === "doc") {
     const r = DOC_REVIEWS.find((x) => x.id === arg);
@@ -84,6 +88,13 @@ export function InterviewView({ sub, q }: { sub: string; q: string }) {
     <Home
       extra={
         <>
+          <a className="iv-card hot" href="#/interview/progress">
+            <b>📈 My progress</b>
+            <span>
+              Every lab, exercise, design, question, drill and review in three
+              levels, with what you have done and what to do next.
+            </span>
+          </a>
           <a className="iv-card hot" href="#/interview/questions">
             <b>❓ Question bank</b>
             <span>
