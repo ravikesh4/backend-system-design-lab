@@ -20,6 +20,8 @@ export const THEME_Q: Record<string, string> = {
   "Chat or presence (Teams)": "chat",
   "File storage and sync (OneDrive)": "dropbox",
   "URL shortener": "url-shortener",
+  Recommendations: "recommendations",
+  "Recommendations and personalization": "recommendations",
   "Calendar or email": "email-service",
   "Video streaming and CDN": "video-streaming",
   "Metrics and monitoring": "metrics-monitoring",

@@ -857,6 +857,27 @@ export const SHEETS: Sheet[] = [
       ["Audit", "Immutable audit logs for sensitive actions"],
     ],
   },
+  {
+    id: "ml-design",
+    title: "ML system design",
+    intro:
+      "An ML round follows the same order every time: frame, measure, get labels and features, model, serve, evaluate, monitor. Say the trade-off at each step.",
+    head: ["Step", "Decide", "Typical choices", "Common mistake"],
+    rows: [
+      ["Frame the problem", "What is predicted, for whom, and what action uses it", "Ranking (score items), classification (fraud yes/no), regression (delivery time)", "Optimizing a proxy (clicks) that does not match the goal (satisfaction)"],
+      ["Metrics", "Offline metric for model quality, online metric for the business, guardrails", "AUC, log loss, PR-AUC, recall@k, NDCG offline; watch time, conversion, retention online", "Accuracy on imbalanced data; no guardrails (dislikes, latency, revenue)"],
+      ["Labels", "Where labels come from and how late they arrive", "Implicit (clicks, watches), explicit (ratings, surveys), human review, chargebacks", "Label leakage; ignoring delays (fraud labels take weeks)"],
+      ["Features", "User, item, context and cross features; batch vs real-time", "Counts with time windows, embeddings, recency; online feature store", "Training-serving skew; using future data in training"],
+      ["Candidate generation", "How to narrow millions of items to hundreds", "Two-tower embeddings + ANN index, co-visitation, popular and fresh lists", "Single source: no diversity or cold-start coverage"],
+      ["Ranking model", "Start simple, then justify complexity", "Logistic regression → gradient-boosted trees → deep multi-task networks", "Jumping to deep learning without a baseline"],
+      ["Re-ranking", "Rules after the model", "Remove seen or blocked, diversity, freshness, exploration slots", "Hiding business rules inside the model"],
+      ["Training", "Data window, frequency, reproducibility", "Daily or hourly retraining, point-in-time joins, versioned data and code", "Training on all history equally when behaviour drifts"],
+      ["Serving", "Online vs batch, latency budget", "Batch precompute, online model server with batching, hybrid", "Calling a heavy model for every one of 50M items"],
+      ["Evaluation", "How a new model gets to production", "Offline replay → shadow → canary → A/B test", "Trusting offline gains without an A/B test"],
+      ["Monitoring", "What tells you the model is failing", "Feature drift, prediction distribution, delayed accuracy, business metrics", "Only monitoring latency and errors"],
+      ["Cold start", "New users and new items", "Popular by segment, onboarding questions, content embeddings, exploration", "Never showing new items, so they never get data"],
+    ],
+  },
 ];
 
 /** Core concepts and the labs that demonstrate them. Lab ids are checked by the smoke test. */

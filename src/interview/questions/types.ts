@@ -1,9 +1,9 @@
 import type { InterviewQA } from '../../engine/types';
 import type { EstimateInput } from '../estimate';
 
-export type QCategory = 'Web & infrastructure' | 'Data & analytics' | 'Social & media' | 'Location' | 'Commerce & payments' | 'AI & productivity';
+export type QCategory = 'Web & infrastructure' | 'Data & analytics' | 'Social & media' | 'Location' | 'Commerce & payments' | 'AI & productivity' | 'ML systems';
 
-export const Q_CATEGORIES: QCategory[] = ['Web & infrastructure', 'Social & media', 'Data & analytics', 'Location', 'Commerce & payments', 'AI & productivity'];
+export const Q_CATEGORIES: QCategory[] = ['Web & infrastructure', 'Social & media', 'Data & analytics', 'Location', 'Commerce & payments', 'AI & productivity', 'ML systems'];
 
 export interface DeepDive {
   topic: string;
