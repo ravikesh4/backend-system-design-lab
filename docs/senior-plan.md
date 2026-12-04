@@ -34,12 +34,12 @@ know, a learning path with levels and progress, and an interviewer that asks fol
 Status: ☐ to do · ☑ done. Commit after each group.
 
 - ☑ S1 Studio over time: traffic shapes, faults (zone outage, slow database, hot key, retry storm, cache flush, dependency outage), minute-by-minute model (autoscaling delay, backlog, cold starts, cache warm-up), charts, event log, minute scrubber on the diagram; smoke checks.
-- ☐ S2 Incidents: simulated dashboards, logs and traces with a root-cause question, hints, explanation and fix; postmortem library linked to labs.
+- ☑ S2 Incidents: 8 drills (dashboards, logs, traces, root-cause question in a stable shuffled order, hints, mitigation and prevention) and 7 postmortems from the companies' own reports, linked to labs, with interview questions that also appear as a flashcard deck. When S6 and S7 add the `cdc` and `gc-pauses` labs, link them from the poison-message and gc-pauses drills.
 - ☐ S3 Build-it exercises: editor, Web Worker test runner, exercises with tests, hints and reference solutions; smoke runs every reference solution.
 - ☐ S4 Low-level design (classes, patterns, code sketch, follow-ups) and API design reviews with a checklist.
 - ☐ S5 ML system design: questions with framing, metrics, data, features, models, serving, evaluation and monitoring; ML cheat sheet; recommendation example in the studio.
-- ☐ S6 Database labs: MVCC and write skew, query plans with real SQLite EXPLAIN, change data capture, DynamoDB data modeling.
-- ☐ S7 Performance labs: latency budgets and tail latency, queueing and Little's law, thread pools vs event loops, garbage-collection pauses.
+- ☐ S6 Database labs: MVCC and write skew, query plans with real SQLite EXPLAIN, change data capture (lab id `cdc`), DynamoDB data modeling.
+- ☐ S7 Performance labs: latency budgets and tail latency, queueing and Little's law, thread pools vs event loops, garbage-collection pauses (lab id `gc-pauses`).
 - ☐ S8 Operations labs: SLOs and error budgets, capacity and cost planning, safe migrations (strangler fig, dual writes), multi-tenancy.
 - ☐ S9 Senior and staff skills: design docs, decision records, evolving legacy systems, with examples and a review checklist.
 - ☐ S10 Levels and prerequisites on every lab, question and exercise; progress dashboard with next steps.

@@ -22,7 +22,7 @@ interface Series {
   values: number[];
 }
 
-function Chart({ title, series, fmt, faults, cursor, onPick, minutes, max }: { title: string; series: Series[]; fmt: (v: number) => string; faults: Fault[]; cursor: number; onPick: (t: number) => void; minutes: number; max?: number }) {
+export function Chart({ title, series, fmt, faults, cursor, onPick, minutes, max, alarms = [] }: { title: string; series: Series[]; fmt: (v: number) => string; faults: Fault[]; cursor: number; onPick: (t: number) => void; minutes: number; max?: number; alarms?: number[] }) {
   const W = 600;
   const H = 130;
   const top = Math.max(max ?? 0, ...series.flatMap((s) => s.values), 1e-9) * 1.1;
@@ -57,6 +57,9 @@ function Chart({ title, series, fmt, faults, cursor, onPick, minutes, max }: { t
               {fmt(top * k)}
             </text>
           </g>
+        ))}
+        {alarms.map((a) => (
+          <line key={`alarm-${a}`} x1={34} x2={W - 10} y1={y(a)} y2={y(a)} className="tchart-alarm" />
         ))}
         {series.map((s) => (
           <polyline key={s.name} fill="none" stroke={s.color} strokeWidth={2} points={s.values.map((v, t) => `${x(t)},${y(v)}`).join(' ')} />

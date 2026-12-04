@@ -92,5 +92,5 @@ if (studio) {
 }
 console.log(`\n${labs.length} backend labs + ${cloudLabs.length} cloud services, ${runs} action runs, ${steps} steps, ${failures} failures`);
 if (studio) console.log(`studio: ${studio.designs} designs simulated (${studio.guided} guided-setup answer combinations), ${studio.traces} animations, ${studio.steps} steps`);
-if (iv) console.log(`interview: ${iv.questions} design questions, ${iv.labQA} lab Q&A, ${iv.cloudQA} cloud Q&A`);
+if (iv) console.log(`interview: ${iv.questions} design questions, ${iv.labQA} lab Q&A, ${iv.cloudQA} cloud Q&A, ${iv.incidents} incident drills, ${iv.postmortems} postmortems`);
 process.exit(failures ? 1 : 0);

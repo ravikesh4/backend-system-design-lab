@@ -6,6 +6,8 @@ import {
   Home,
   SECTIONS,
 } from "./Hub";
+import { INCIDENTS } from "../incidents/data";
+import { IncidentList, IncidentPage, Postmortems } from "./Incidents";
 import { Flashcards, Practice, QuestionBank, QuestionPage } from "./QuestionPages";
 import { Q_CATEGORIES, QUESTION, QUESTIONS } from "./questions";
 
@@ -14,6 +16,8 @@ const ALL_SECTIONS = [
   { id: "questions", icon: "❓", name: "Question bank" },
   { id: "practice", icon: "⏱", name: "Practice (timed)" },
   { id: "flashcards", icon: "🃏", name: "Flashcards" },
+  { id: "incidents", icon: "🚨", name: "Incident drills" },
+  { id: "postmortems", icon: "📚", name: "Real postmortems" },
 ];
 
 /** Company "themes" that have a full walkthrough in the question bank. */
@@ -67,6 +71,13 @@ export function InterviewView({ sub, q }: { sub: string; q: string }) {
   }
   if (page === "practice") return <Practice id={arg} />;
   if (page === "flashcards") return <Flashcards />;
+  if (page === "incidents") return <IncidentList />;
+  if (page === "incident") {
+    const x = INCIDENTS.find((i) => i.id === arg);
+    if (x) return <IncidentPage key={x.id} x={x} />;
+    return <IncidentList />;
+  }
+  if (page === "postmortems") return <Postmortems />;
   return (
     <Home
       extra={
@@ -90,6 +101,20 @@ export function InterviewView({ sub, q }: { sub: string; q: string }) {
             <span>
               Every interview question from the labs and the question bank, with
               spaced repetition.
+            </span>
+          </a>
+          <a className="iv-card hot" href="#/interview/incidents">
+            <b>🚨 Incident drills</b>
+            <span>
+              {INCIDENTS.length} on-call scenarios with dashboards, logs and
+              traces. Find the root cause, then read how to fix and prevent it.
+            </span>
+          </a>
+          <a className="iv-card hot" href="#/interview/postmortems">
+            <b>📚 Real postmortems</b>
+            <span>
+              Public outage reports from AWS, GitHub, Cloudflare, Meta,
+              CrowdStrike and others, linked to the labs that explain them.
             </span>
           </a>
         </>
@@ -117,7 +142,10 @@ export function InterviewNav({ sub, q }: { sub: string; q: string }) {
             key={s.id}
             href={`#/interview${s.id ? `/${s.id}` : ""}`}
             className={
-              page === s.id && !(s.id === "practice" && arg) ? "on" : ""
+              (page === s.id || (page === "incident" && s.id === "incidents")) &&
+              !(s.id === "practice" && arg)
+                ? "on"
+                : ""
             }
           >
             {s.icon} {s.name}

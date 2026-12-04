@@ -2692,3 +2692,192 @@ a.btn.iv-link {
 .tv-notes li {
   margin-bottom: 4px;
 }
+
+/* ---------------- incident drills ---------------- */
+.tchart-alarm {
+  stroke: #f87171;
+  stroke-dasharray: 4 4;
+  stroke-width: 1;
+}
+.alert-banner {
+  background: #3b0d12;
+  border: 1px solid #7f1d1d;
+  color: #fecaca;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-family: var(--mono);
+  font-size: 13px;
+  margin: 4px 0 10px;
+}
+.alert-line {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: #fca5a5;
+}
+.log-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.log-tools .preset-row {
+  display: flex;
+  gap: 4px;
+}
+.log-tools input {
+  flex: 1;
+  min-width: 200px;
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 5px 9px;
+}
+.logbox {
+  background: #050810;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 6px 0;
+  max-height: 320px;
+  overflow: auto;
+  font-family: var(--mono);
+  font-size: 12px;
+}
+.logline {
+  display: grid;
+  grid-template-columns: 48px 50px 120px 1fr;
+  gap: 8px;
+  padding: 2px 10px;
+  color: #cbd5e1;
+}
+.logline:hover {
+  background: #0f172a;
+}
+.logline .lt {
+  color: #64748b;
+}
+.logline .ls {
+  color: #93c5fd;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.logline .lm {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.lv-info .ll {
+  color: #64748b;
+}
+.lv-warn .ll {
+  color: #fbbf24;
+}
+.lv-error .ll {
+  color: #f87171;
+}
+.lv-error .lm {
+  color: #fecaca;
+}
+.trace {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 10px;
+  margin-bottom: 8px;
+}
+.trace-name {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: #e2e8f0;
+  margin-bottom: 6px;
+}
+.span-row {
+  display: grid;
+  grid-template-columns: 280px 1fr 70px;
+  gap: 8px;
+  align-items: center;
+  font-size: 12px;
+  padding: 1px 0;
+}
+.span-label {
+  font-family: var(--mono);
+  color: #cbd5e1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.span-track {
+  position: relative;
+  height: 12px;
+  background: #0b1222;
+  border-radius: 3px;
+}
+.span-bar {
+  position: absolute;
+  top: 1px;
+  bottom: 1px;
+  background: #3b82f6;
+  border-radius: 3px;
+}
+.span-bar.err {
+  background: #ef4444;
+}
+.span-dur {
+  font-family: var(--mono);
+  color: #94a3b8;
+  text-align: right;
+}
+.diag {
+  margin: 0;
+  padding-left: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.diag-opt {
+  width: 100%;
+  text-align: left;
+  padding: 8px 10px;
+  line-height: 1.4;
+}
+.diag-opt.right {
+  background: #064e3b;
+  border-color: #34d399;
+}
+.diag-opt.wrong {
+  background: #450a0a;
+  border-color: #f87171;
+}
+.diag-why {
+  margin: 4px 0 2px;
+  padding: 6px 10px;
+  border-left: 3px solid #f87171;
+  background: var(--panel2);
+  border-radius: 4px;
+  font-size: 13px;
+  color: #cbd5e1;
+}
+.diag-why.right {
+  border-left-color: #34d399;
+}
+.hints {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  color: #fde68a;
+}
+@media (max-width: 760px) {
+  .span-row {
+    grid-template-columns: 140px 1fr 56px;
+  }
+  .logline {
+    grid-template-columns: 42px 44px 1fr;
+  }
+  .logline .ls {
+    display: none;
+  }
+}

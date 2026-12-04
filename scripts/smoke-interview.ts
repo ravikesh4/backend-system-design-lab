@@ -5,6 +5,7 @@
 import { CLOUD_CATEGORIES } from '../src/cloud/catalog';
 import { CATEGORY_QA, serviceQA } from '../src/cloud/interview';
 import { SERVICES } from '../src/cloud/services';
+import { INCIDENTS, POSTMORTEMS } from '../src/incidents/data';
 import { COMPANIES, CONCEPTS, FRAMEWORK, SHEETS } from '../src/interview/content';
 import { estimate } from '../src/interview/estimate';
 import { themeQuestion } from '../src/interview/Interview';
@@ -17,6 +18,8 @@ export interface InterviewReport {
   questions: number;
   labQA: number;
   cloudQA: number;
+  incidents: number;
+  postmortems: number;
 }
 
 const bad = (s: string) => /undefined|NaN|\[object /.test(s);
@@ -74,6 +77,40 @@ export function checkInterview(): InterviewReport {
     if (items.length < 2) f.push(`cloud service ${s.id}: only ${items.length} generated questions`);
     for (const x of items) if (bad(x.q) || bad(x.a)) f.push(`cloud service ${s.id}: generated text "${x.q}"`);
   }
+  const incidentIds = new Set<string>();
+  for (const x of INCIDENTS) {
+    const where = `incident ${x.id}`;
+    if (incidentIds.has(x.id)) f.push(`${where}: duplicate id`);
+    incidentIds.add(x.id);
+    const right = x.options.filter((o) => o.correct).length;
+    if (right !== 1) f.push(`${where}: ${right} correct options (need exactly 1)`);
+    if (x.options.length < 3) f.push(`${where}: only ${x.options.length} options`);
+    const longestWrong = Math.max(...x.options.filter((o) => !o.correct).map((o) => o.text.length));
+    const correctLen = x.options.find((o) => o.correct)?.text.length ?? 0;
+    if (correctLen > longestWrong * 1.25) f.push(`${where}: the right answer is much longer than the others (${correctLen} vs ${longestWrong} characters), which gives it away`);
+    if (!x.hints.length || !x.mitigate.length || !x.prevent.length) f.push(`${where}: missing hints, mitigation or prevention`);
+    const metrics = x.panels.flat();
+    const len = metrics[0]?.values.length ?? 0;
+    if (!len) f.push(`${where}: no metrics`);
+    for (const m of metrics) {
+      if (m.values.length !== len) f.push(`${where}: metric "${m.name}" has ${m.values.length} points, others have ${len}`);
+      if (m.values.some((v) => !Number.isFinite(v) || v < 0)) f.push(`${where}: metric "${m.name}" has a bad value`);
+    }
+    for (const l of x.logs) if (l.t < 0 || l.t >= len) f.push(`${where}: log at minute ${l.t} is outside the dashboards`);
+    for (const t of x.traces) for (const sp of t.spans) if (sp.dur <= 0 || sp.start < 0) f.push(`${where}: trace "${t.name}" has a bad span ${sp.service}`);
+    for (const r of x.labs) if (!ref(r)) f.push(`${where}: unknown lab or service "${r}"`);
+    const text = [x.title, x.system, x.alert, x.rootCause, ...x.hints, ...x.mitigate, ...x.prevent, ...x.options.flatMap((o) => [o.text, o.why]), ...x.logs.map((l) => l.msg)].join(' ');
+    if (bad(text)) f.push(`${where}: text contains undefined/NaN`);
+  }
+  for (const p of POSTMORTEMS) {
+    const where = `postmortem ${p.id}`;
+    if (!/^https:\/\//.test(p.source[1])) f.push(`${where}: source is not an https link`);
+    if (p.questions.length < 2) f.push(`${where}: ${p.questions.length} interview questions (need 2)`);
+    if (!p.labs.length) f.push(`${where}: no linked labs`);
+    for (const r of p.labs) if (!ref(r)) f.push(`${where}: unknown lab or service "${r}"`);
+    const text = [p.summary, p.trigger, p.spread, p.recovery, ...p.lessons, ...p.questions.flatMap((x) => [x.q, x.a])].join(' ');
+    if (bad(text)) f.push(`${where}: text contains undefined/NaN`);
+  }
   const labQA = labs.reduce((s, l) => s + (l.explain?.interview?.length ?? 0), 0);
-  return { failures: f, questions: QUESTIONS.length, labQA, cloudQA };
+  return { failures: f, questions: QUESTIONS.length, labQA, cloudQA, incidents: INCIDENTS.length, postmortems: POSTMORTEMS.length };
 }
