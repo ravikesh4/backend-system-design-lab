@@ -9,7 +9,9 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "smoke": "tsx scripts/smoke.ts"
+    "smoke": "tsx scripts/smoke.ts",
+    "interviewer": "node server/interviewer.mjs",
+    "interviewer:test": "node server/selftest.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",

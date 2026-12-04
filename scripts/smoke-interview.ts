@@ -13,6 +13,7 @@ import { QUESTION, QUESTIONS } from '../src/interview/questions';
 import { labs } from '../src/labs';
 import { LAB_LEVEL, LAB_PREREQS, LEVELS } from '../src/progress/levels';
 import { buildPath, nextSteps } from '../src/interview/Progress';
+import { offlineFollowUp, offlineReview, referenceFor, STEPS } from '../src/interview/review';
 import { TEMPLATES } from '../src/studio/templates';
 
 export interface InterviewReport {
@@ -141,6 +142,15 @@ export function checkInterview(): InterviewReport {
   const first = nextSteps(path);
   if (first.length < 6 || first.some((x) => x.level !== 'Beginner' || x.missing.length)) f.push(`progress: a new learner should get 6 ready beginner steps, got ${first.map((x) => `${x.kind}:${x.id}`).join(', ')}`);
   for (const lv of LEVELS) if (path.filter((x) => x.level === lv).length < 15) f.push(`progress: level ${lv} has fewer than 15 items`);
+  for (const q of QUESTIONS) {
+    const none = offlineReview(q, {});
+    if (none.overall !== 0) f.push(`offline review ${q.id}: empty notes score ${none.overall}`);
+    const ref = referenceFor(q);
+    const full = offlineReview(q, Object.fromEntries(STEPS.map((s) => [s, `${ref[s].join('\n')}\n${s === 'deep' ? q.deepDives.map((d) => `${d.problem} ${d.options.join(' ')} trade-off`).join('\n') : ''}${s === 'wrap' ? 'trade-offs because of cost; monitoring and alerts' : ''}`])));
+    if (full.overall < 0.9) f.push(`offline review ${q.id}: the reference itself scores only ${Math.round(full.overall * 100)}%`);
+    for (const s of STEPS) if (!offlineFollowUp(q, {}, s, []).q) f.push(`offline review ${q.id}: no follow-up for ${s}`);
+    if (none.followUps.length < 2) f.push(`offline review ${q.id}: fewer than 2 follow-ups suggested`);
+  }
   const labQA = labs.reduce((s, l) => s + (l.explain?.interview?.length ?? 0), 0);
   return { failures: f, questions: QUESTIONS.length, labQA, cloudQA, incidents: INCIDENTS.length, postmortems: POSTMORTEMS.length };
 }

@@ -16,6 +16,8 @@ import { QAList } from '../ui/QA';
 import { FRAMEWORK } from './content';
 import { estimate } from './estimate';
 import { Page, Rubric } from './Hub';
+import { Interviewer } from './Interviewer';
+import { referenceFor } from './review';
 import { Q_CATEGORIES, QUESTION, QUESTIONS, type DesignQuestion } from './questions';
 
 const LEVELS = ['Easy', 'Medium', 'Hard'] as const;
@@ -348,14 +350,7 @@ function PracticeSession({ q }: { q: DesignQuestion }) {
     return { ...f, start, end: acc };
   });
   const current = phases.find((p) => elapsed < p.end) ?? phases[phases.length - 1];
-  const reference: Record<string, string[]> = {
-    requirements: [...q.functional.map((x) => `F: ${x}`), ...q.nonFunctional.map((x) => `NF: ${x}`)],
-    estimate: q.estimate ? estimate(q.estimate).map((l) => `${l.label}: ${l.value}`) : ['(not needed for this question)'],
-    api: [...q.entities, ...q.api],
-    design: q.design,
-    deep: q.deepDives.map((d) => `${d.topic}: ${d.choice}`),
-    wrap: q.notes,
-  };
+  const reference = referenceFor(q);
 
   return (
     <Page crumb="Practice" title={`⏱ Practice: ${q.title}`}>
@@ -430,6 +425,7 @@ function PracticeSession({ q }: { q: DesignQuestion }) {
           )}
         </section>
       ))}
+      <Interviewer q={q} notes={notes} phases={phases.map((p) => ({ id: p.id, name: p.name }))} current={current.id} />
       {done && (
         <section className="learn" id="review">
           <h3>Grade yourself</h3>

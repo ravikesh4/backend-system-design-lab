@@ -3314,3 +3314,104 @@ a.btn.iv-link {
 .pg-link {
   margin-left: 4px;
 }
+
+/* ---------------- mock interviewer ---------------- */
+.ai-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.chip.ok-chip {
+  background: #064e3b;
+  color: #bbf7d0;
+}
+.ai-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 6px 0;
+}
+.ai-row input {
+  min-width: 260px;
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 5px 9px;
+}
+.chat {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 8px 0;
+}
+.chat-msg {
+  max-width: 780px;
+  border-radius: 10px;
+  padding: 7px 11px;
+  font-size: 13.5px;
+}
+.chat-msg p {
+  margin: 2px 0 0;
+  white-space: pre-wrap;
+}
+.chat-msg.interviewer {
+  background: #172241;
+  border: 1px solid #2a3a5e;
+}
+.chat-msg.candidate {
+  background: #0f2a22;
+  border: 1px solid #1f5c46;
+  align-self: flex-end;
+}
+.chat-reply {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+}
+.chat-reply textarea {
+  flex: 1;
+}
+.grade {
+  margin-top: 10px;
+}
+.grade-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.grade-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--panel2);
+  font-size: 13px;
+}
+.grade-cell.s1 {
+  border-left: 4px solid #f87171;
+}
+.grade-cell.s2 {
+  border-left: 4px solid #fbbf24;
+}
+.grade-cell.s3 {
+  border-left: 4px solid #60a5fa;
+}
+.grade-cell.s4 {
+  border-left: 4px solid #34d399;
+}
+.review-table td {
+  white-space: normal;
+  font-size: 12.5px;
+  vertical-align: top;
+}
+.ok-text {
+  color: #86efac;
+}
+.bad-text {
+  color: #fca5a5;
+}
