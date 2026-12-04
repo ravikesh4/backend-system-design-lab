@@ -2881,3 +2881,117 @@ a.btn.iv-link {
     display: none;
   }
 }
+
+/* ---------------- build-it exercises ---------------- */
+.bx-task {
+  margin: 0 0 8px;
+  line-height: 1.55;
+}
+.bx-work {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+.bx-work > .learn {
+  margin: 0;
+}
+.bx-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.bx-bar h3 {
+  margin: 0;
+}
+.bx-bar .q-actions {
+  margin: 0;
+}
+.bx-code {
+  width: 100%;
+  min-height: 460px;
+  resize: vertical;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  line-height: 1.5;
+  tab-size: 2;
+  white-space: pre;
+  overflow: auto;
+  background: #050810;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.bx-sum {
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+.bx-sum.ok {
+  background: #064e3b;
+  color: #bbf7d0;
+}
+.bx-sum.bad {
+  background: #3b0d12;
+  color: #fecaca;
+}
+.bx-error {
+  border-left: 3px solid #f87171;
+  background: var(--panel2);
+  padding: 6px 10px;
+  border-radius: 4px;
+  font-family: var(--mono);
+  font-size: 12px;
+  margin-bottom: 8px;
+  white-space: pre-wrap;
+}
+.bx-list {
+  list-style: none;
+  margin: 0 0 8px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 13px;
+}
+.bx-list li {
+  display: grid;
+  grid-template-columns: 18px 1fr;
+  gap: 6px;
+}
+.bx-list li.pass .bx-mark {
+  color: #34d399;
+}
+.bx-list li.fail .bx-mark {
+  color: #f87171;
+}
+.bx-msg {
+  display: block;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: #fca5a5;
+  word-break: break-word;
+}
+.bx-logs,
+.bx-src {
+  background: #050810;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-family: var(--mono);
+  font-size: 12px;
+  max-height: 420px;
+  overflow: auto;
+  white-space: pre;
+}
+.bx-logs {
+  max-height: 200px;
+}
+@media (max-width: 1100px) {
+  .bx-work {
+    grid-template-columns: 1fr;
+  }
+}

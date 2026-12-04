@@ -6,7 +6,9 @@ import {
   Home,
   SECTIONS,
 } from "./Hub";
+import { EXERCISE, EXERCISES } from "../exercises/data";
 import { INCIDENTS } from "../incidents/data";
+import { ExerciseList, ExercisePage } from "./Exercises";
 import { IncidentList, IncidentPage, Postmortems } from "./Incidents";
 import { Flashcards, Practice, QuestionBank, QuestionPage } from "./QuestionPages";
 import { Q_CATEGORIES, QUESTION, QUESTIONS } from "./questions";
@@ -16,6 +18,7 @@ const ALL_SECTIONS = [
   { id: "questions", icon: "❓", name: "Question bank" },
   { id: "practice", icon: "⏱", name: "Practice (timed)" },
   { id: "flashcards", icon: "🃏", name: "Flashcards" },
+  { id: "exercises", icon: "🛠", name: "Build it (code)" },
   { id: "incidents", icon: "🚨", name: "Incident drills" },
   { id: "postmortems", icon: "📚", name: "Real postmortems" },
 ];
@@ -71,6 +74,12 @@ export function InterviewView({ sub, q }: { sub: string; q: string }) {
   }
   if (page === "practice") return <Practice id={arg} />;
   if (page === "flashcards") return <Flashcards />;
+  if (page === "exercises") return <ExerciseList />;
+  if (page === "exercise") {
+    const x = EXERCISE.get(arg ?? "");
+    if (x) return <ExercisePage key={x.id} x={x} />;
+    return <ExerciseList />;
+  }
   if (page === "incidents") return <IncidentList />;
   if (page === "incident") {
     const x = INCIDENTS.find((i) => i.id === arg);
@@ -101,6 +110,14 @@ export function InterviewView({ sub, q }: { sub: string; q: string }) {
             <span>
               Every interview question from the labs and the question bank, with
               spaced repetition.
+            </span>
+          </a>
+          <a className="iv-card hot" href="#/interview/exercises">
+            <b>🛠 Build it</b>
+            <span>
+              {EXERCISES.length} coding exercises checked by tests in your
+              browser: LRU cache, rate limiters, consistent hashing, Bloom
+              filter, Raft voting and more.
             </span>
           </a>
           <a className="iv-card hot" href="#/interview/incidents">
@@ -142,7 +159,9 @@ export function InterviewNav({ sub, q }: { sub: string; q: string }) {
             key={s.id}
             href={`#/interview${s.id ? `/${s.id}` : ""}`}
             className={
-              (page === s.id || (page === "incident" && s.id === "incidents")) &&
+              (page === s.id ||
+                (page === "incident" && s.id === "incidents") ||
+                (page === "exercise" && s.id === "exercises")) &&
               !(s.id === "practice" && arg)
                 ? "on"
                 : ""

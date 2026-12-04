@@ -3,6 +3,7 @@ import { CLOUD_CATEGORIES } from '../cloud/catalog';
 import { CATEGORY_QA } from '../cloud/interview';
 import { SERVICES } from '../cloud/services';
 import type { InterviewQA } from '../engine/types';
+import { EXERCISES } from '../exercises/data';
 import { POSTMORTEMS } from '../incidents/data';
 import { labs } from '../labs';
 import { simulate } from '../studio/sim';
@@ -456,6 +457,7 @@ export function allCards(extra: Card[] = []): Card[] {
   const out: Card[] = [];
   for (const l of labs) (l.explain?.interview ?? []).forEach((qa, k) => out.push({ key: `lab:${l.id}:${k}`, deck: `Labs · ${l.category}`, source: l.title, href: `#/${l.id}`, qa }));
   for (const q of QUESTIONS) q.followUps.forEach((qa, k) => out.push({ key: `q:${q.id}:${k}`, deck: 'Design questions', source: q.title, href: `#/interview/q/${q.id}`, qa }));
+  for (const x of EXERCISES) x.followUps.forEach((qa, k) => out.push({ key: `ex:${x.id}:${k}`, deck: 'Build it', source: x.title, href: `#/interview/exercise/${x.id}`, qa }));
   for (const pm of POSTMORTEMS) pm.questions.forEach((qa, k) => out.push({ key: `pm:${pm.id}:${k}`, deck: 'Postmortems', source: `${pm.company} ${pm.date}`, href: '#/interview/postmortems', qa }));
   for (const c of CLOUD_CATEGORIES) (CATEGORY_QA[c.id] ?? []).forEach((qa, k) => out.push({ key: `cloud:${c.id}:${k}`, deck: 'Cloud services', source: c.name, href: `#/cloud/cat/${c.id}`, qa }));
   return [...out, ...extra];
