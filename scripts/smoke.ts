@@ -11,6 +11,7 @@ import { COMPONENTS } from '../src/labs/explain/components';
 import { SERVICES } from '../src/cloud/services';
 import { checkExercises } from './smoke-exercises';
 import { checkInterview } from './smoke-interview';
+import { checkLld } from './smoke-lld';
 import { checkStudio } from './smoke-studio';
 import { INTERVIEW } from '../src/labs/interview';
 
@@ -84,6 +85,11 @@ for (const id of Object.keys(INTERVIEW)) if (!labs.some((l) => l.id === id)) {
 const studio = only ? null : checkStudio();
 const iv = only ? null : checkInterview();
 const ex = only ? null : await checkExercises();
+const lld = only ? null : checkLld();
+if (lld) {
+  for (const x of lld.failures.slice(0, 40)) console.error(`✖ ${x}`);
+  failures += lld.failures.length;
+}
 if (ex) {
   for (const x of ex.failures.slice(0, 40)) console.error(`✖ ${x}`);
   failures += ex.failures.length;
@@ -100,4 +106,5 @@ console.log(`\n${labs.length} backend labs + ${cloudLabs.length} cloud services,
 if (studio) console.log(`studio: ${studio.designs} designs simulated (${studio.guided} guided-setup answer combinations), ${studio.traces} animations, ${studio.steps} steps`);
 if (iv) console.log(`interview: ${iv.questions} design questions, ${iv.labQA} lab Q&A, ${iv.cloudQA} cloud Q&A, ${iv.incidents} incident drills, ${iv.postmortems} postmortems`);
 if (ex) console.log(`build it: ${ex.exercises} exercises, ${ex.tests} tests run against every reference solution and starter`);
+if (lld) console.log(`low-level design: ${lld.designs} designs (${lld.scenarios} code scenarios), ${lld.reviews} API reviews`);
 process.exit(failures ? 1 : 0);

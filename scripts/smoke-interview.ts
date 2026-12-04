@@ -8,7 +8,7 @@ import { SERVICES } from '../src/cloud/services';
 import { INCIDENTS, POSTMORTEMS } from '../src/incidents/data';
 import { COMPANIES, CONCEPTS, FRAMEWORK, SHEETS } from '../src/interview/content';
 import { estimate } from '../src/interview/estimate';
-import { themeQuestion } from '../src/interview/Interview';
+import { themeQuestion } from '../src/interview/themes';
 import { QUESTION, QUESTIONS } from '../src/interview/questions';
 import { labs } from '../src/labs';
 import { TEMPLATES } from '../src/studio/templates';

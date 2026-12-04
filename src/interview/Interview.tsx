@@ -9,9 +9,12 @@ import {
 import { EXERCISE, EXERCISES } from "../exercises/data";
 import { INCIDENTS } from "../incidents/data";
 import { ExerciseList, ExercisePage } from "./Exercises";
+import { API_REVIEWS, LLD } from "../lld/data";
+import { ApiReviewPage, LldList, LldPage } from "./Lld";
 import { IncidentList, IncidentPage, Postmortems } from "./Incidents";
 import { Flashcards, Practice, QuestionBank, QuestionPage } from "./QuestionPages";
 import { Q_CATEGORIES, QUESTION, QUESTIONS } from "./questions";
+import { THEME_Q } from "./themes";
 
 const ALL_SECTIONS = [
   ...SECTIONS,
@@ -19,38 +22,12 @@ const ALL_SECTIONS = [
   { id: "practice", icon: "⏱", name: "Practice (timed)" },
   { id: "flashcards", icon: "🃏", name: "Flashcards" },
   { id: "exercises", icon: "🛠", name: "Build it (code)" },
+  { id: "lld", icon: "🧩", name: "Low-level & API design" },
   { id: "incidents", icon: "🚨", name: "Incident drills" },
   { id: "postmortems", icon: "📚", name: "Real postmortems" },
 ];
 
-/** Company "themes" that have a full walkthrough in the question bank. */
-const THEME_Q: Record<string, string> = {
-  "Shopping cart, orders and inventory": "ecommerce",
-  "Notification system": "notification-system",
-  "Rate limiter": "rate-limiter",
-  "Distributed cache or key-value store": "distributed-cache",
-  "Delivery tracking": "uber",
-  "Web crawler": "web-crawler",
-  "Search autocomplete": "typeahead",
-  "YouTube or video upload": "youtube",
-  "Google Docs (collaborative editing)": "google-docs",
-  "Maps or nearby search": "google-maps",
-  "Distributed key-value store": "kv-store",
-  "News feed": "news-feed",
-  "Messenger or WhatsApp": "chat",
-  "Live comments": "live-comments",
-  Instagram: "instagram",
-  "Top-K or trending": "top-k",
-  "Proximity (nearby friends, places)": "yelp",
-  "Chat or presence (Teams)": "chat",
-  "File storage and sync (OneDrive)": "dropbox",
-  "URL shortener": "url-shortener",
-  "Calendar or email": "email-service",
-  "Video streaming and CDN": "video-streaming",
-  "Metrics and monitoring": "metrics-monitoring",
-};
 
-export const themeQuestion = (theme: string) => THEME_Q[theme];
 
 /** Interview prep pages under #/interview/<sub>. */
 export function InterviewView({ sub, q }: { sub: string; q: string }) {
@@ -79,6 +56,14 @@ export function InterviewView({ sub, q }: { sub: string; q: string }) {
     const x = EXERCISE.get(arg ?? "");
     if (x) return <ExercisePage key={x.id} x={x} />;
     return <ExerciseList />;
+  }
+  if (page === "lld") {
+    const d = LLD.find((x) => x.id === arg);
+    return d ? <LldPage key={d.id} d={d} /> : <LldList />;
+  }
+  if (page === "api") {
+    const r = API_REVIEWS.find((x) => x.id === arg);
+    return r ? <ApiReviewPage key={r.id} r={r} /> : <LldList />;
   }
   if (page === "incidents") return <IncidentList />;
   if (page === "incident") {
@@ -118,6 +103,14 @@ export function InterviewView({ sub, q }: { sub: string; q: string }) {
               {EXERCISES.length} coding exercises checked by tests in your
               browser: LRU cache, rate limiters, consistent hashing, Bloom
               filter, Raft voting and more.
+            </span>
+          </a>
+          <a className="iv-card hot" href="#/interview/lld">
+            <b>🧩 Low-level and API design</b>
+            <span>
+              {LLD.length} object-oriented designs with classes, patterns and
+              working code, and {API_REVIEWS.length} API reviews to practise
+              finding problems.
             </span>
           </a>
           <a className="iv-card hot" href="#/interview/incidents">
@@ -161,7 +154,8 @@ export function InterviewNav({ sub, q }: { sub: string; q: string }) {
             className={
               (page === s.id ||
                 (page === "incident" && s.id === "incidents") ||
-                (page === "exercise" && s.id === "exercises")) &&
+                (page === "exercise" && s.id === "exercises") ||
+                (page === "api" && s.id === "lld")) &&
               !(s.id === "practice" && arg)
                 ? "on"
                 : ""

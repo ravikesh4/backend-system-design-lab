@@ -2995,3 +2995,141 @@ a.btn.iv-link {
     grid-template-columns: 1fr;
   }
 }
+
+/* ---------------- low-level design ---------------- */
+.uml-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 10px;
+  align-items: start;
+}
+.uml-box {
+  background: var(--panel2);
+  border: 1px solid #2a3a5e;
+  border-radius: 8px;
+  font-family: var(--mono);
+  font-size: 12px;
+  overflow: hidden;
+}
+.uml-box.uml-interface {
+  border-style: dashed;
+  border-color: #a78bfa;
+}
+.uml-box.uml-type {
+  border-color: #334155;
+}
+.uml-name {
+  background: #172241;
+  padding: 6px 9px;
+  font-weight: 700;
+  font-size: 13px;
+  color: #e2e8f0;
+  text-align: center;
+}
+.uml-interface .uml-name {
+  background: #241a40;
+}
+.uml-kind {
+  display: block;
+  font-weight: 400;
+  font-size: 10.5px;
+  color: #a5b4fc;
+}
+.uml-fields,
+.uml-methods {
+  list-style: none;
+  margin: 0;
+  padding: 5px 9px;
+  color: #cbd5e1;
+}
+.uml-fields {
+  border-bottom: 1px solid #22304f;
+  color: #93c5fd;
+}
+.uml-methods li::before {
+  content: '+ ';
+  color: #64748b;
+}
+.uml-rels {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  font-size: 12.5px;
+}
+.uml-rel {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: #94a3b8;
+}
+.uml-rel.rel-implements {
+  color: #a78bfa;
+}
+.uml-rel.rel-has {
+  color: #60a5fa;
+}
+.uml-rel.rel-creates {
+  color: #34d399;
+}
+.lld-src {
+  max-height: 560px;
+}
+.api-src {
+  white-space: pre-wrap;
+  max-height: none;
+  line-height: 1.6;
+}
+.api-mark {
+  border-radius: 3px;
+  padding: 0 2px;
+  color: inherit;
+}
+.api-mark sup {
+  font-weight: 700;
+  margin-left: 2px;
+}
+.api-mark.sev-high {
+  background: #7f1d1d99;
+  outline: 1px solid #f87171;
+}
+.api-mark.sev-medium {
+  background: #78350f99;
+  outline: 1px solid #fbbf24;
+}
+.api-mark.sev-low {
+  background: #1e3a8a99;
+  outline: 1px solid #60a5fa;
+}
+.chip.sev-high {
+  background: #7f1d1d;
+  color: #fecaca;
+}
+.chip.sev-medium {
+  background: #78350f;
+  color: #fde68a;
+}
+.chip.sev-low {
+  background: #1e3a8a;
+  color: #bfdbfe;
+}
+.api-notes {
+  width: 100%;
+  min-height: 140px;
+}
+.api-issues {
+  padding-left: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.api-issue-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+.api-issues .small-p {
+  margin: 3px 0 0;
+}
