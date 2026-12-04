@@ -9,11 +9,11 @@ know, a learning path with levels and progress, and an interviewer that asks fol
 
 ## Decisions
 
-- **Stays a static site.** Everything new runs in the browser except the AI interviewer.
-- **AI interviewer:** a small optional Node server in `server/` that calls a model provider using
-  a key from environment variables (never in the browser bundle). Supported: any
-  OpenAI-compatible API (OpenAI, a local Ollama) and Anthropic. Without a server the practice page
-  uses an offline reviewer that checks your notes against the reference answer.
+- **Stays a static site.** Everything runs in the browser: no server and no external API calls.
+- **Mock interviewer is simulated by code.** An AI interviewer (optional local server calling
+  Anthropic or OpenAI-compatible APIs) was built first and then removed at the user's request: the
+  app must not call any AI model. The practice page uses a rule-based interviewer that checks notes
+  against the reference answer.
 - **Coding exercises** run in a Web Worker with a time limit, so user code cannot freeze the page.
 - **Time simulation** is a minute-by-minute model built on the existing capacity model.
 
@@ -43,7 +43,7 @@ Status: ☐ to do · ☑ done. Commit after each group.
 - ☑ S8 Operations labs in a new Operations category: `slo-error-budget` (99.9% over 30 days, multi-window burn-rate rules from the SRE workbook, pages vs tickets, release policy), `capacity-cost` (users to peak req/s, N+1 per zone, replicas, storage, tiered egress and CDN pricing, cost levers), `strangler-migration` (facade, dual write vs CDC, backfill, shadow reads, gradual switch, retire; the skipped-step and big-bang mistakes), `multi-tenancy` (pool, bridge, silo with noisy neighbours, row-level security, onboarding, migrations and cost per tenant).
 - ☑ S9 Senior and staff skills page (`#/interview/staff`): senior vs staff expectations, a design doc template with reviewer questions and a full 2-page example (reliable order notifications with an outbox), 2 flawed docs to review with 13 marked problems (reuses the API review page), 3 ADRs, 8 legacy-system techniques with a first-year plan, a design review checklist and 5 interview questions (also a flashcard deck).
 - ☑ S10 Levels: every backend lab has Beginner, Intermediate or Advanced (`src/progress/levels.ts`) with direct prerequisites shown in the lab header and level letters in the nav; questions, exercises, designs, drills and reviews keep their own levels. Dashboard `#/interview/progress`: 149 items in three levels, done counts per kind, next steps (lowest unfinished level, ready items first), export, import and reset. Smoke checks: every lab has a level, prerequisites exist, no cycles, no prerequisite harder than its lab, a new learner gets 6 ready beginner steps.
-- ☑ S11 Mock interviewer on the practice page. Offline reviewer (no AI, nothing leaves the browser): per-step concept coverage against the reference, tips, a rubric estimate, follow-up questions about the gaps, and answer comparison with model answers. Optional AI mode through `server/interviewer.mjs` (no dependencies; Anthropic Messages API, any OpenAI-compatible API including local Ollama, or a mock): one follow-up at a time per step, replies to answers, rubric grading as validated JSON. The key stays in the server; it binds to 127.0.0.1, checks origins, limits body size, field lengths and request rate, and never logs notes. `npm run interviewer:test` checks endpoints, limits and both adapters against a fake provider.
+- ☑ S11 Mock interviewer on the practice page, simulated by code (no AI, nothing leaves the browser): per-step concept coverage against the reference, tips, a rubric estimate, follow-up questions about the gaps, and answer comparison with model answers. (An optional AI server was built here and later removed; the app calls no AI model.)
 - ☑ S12 Checks, browser pass, build, docs.
 
 ## Results
@@ -58,7 +58,6 @@ Status: ☐ to do · ☑ done. Commit after each group.
 
 Checks at the end:
 
-- `npm run smoke`: 76 labs and 294 cloud services, 1,804 action runs, 0 failures; 6,165 studio designs simulated; 41 questions, 309 lab Q&A, 1,429 cloud Q&A, 8 drills, 7 postmortems; 12 exercises whose reference solutions pass and starters fail all 94 tests; 6 LLD code scenarios and 6 reviews; levels, prerequisites and the offline reviewer.
-- `npm run interviewer:test`: endpoints, CORS, limits, rate limit, and the Anthropic and OpenAI-compatible adapters against a fake provider.
-- Browser suites (headless Chrome): all 76 labs, all cloud pages, all 26 studio examples, question bank and practice, hub pages, drills, exercises (including an infinite loop and a slow solution), LLD and reviews, the new labs, staff page, progress (export, reset, import), mock interviewer (offline and through the mock server), and a build served from a subfolder as GitHub Pages would. No page errors.
+- `npm run smoke`: 76 labs and 294 cloud services, 1,804 action runs, 0 failures; 6,165 studio designs simulated; 41 questions, 309 lab Q&A, 1,429 cloud Q&A, 8 drills, 7 postmortems; 12 exercises whose reference solutions pass and starters fail all 94 tests; 6 LLD code scenarios and 6 reviews; levels, prerequisites and the simulated interviewer.
+- Browser suites (headless Chrome): all 76 labs, all cloud pages, all 26 studio examples, question bank and practice, hub pages, drills, exercises (including an infinite loop and a slow solution), LLD and reviews, the new labs, staff page, progress (export, reset, import), mock interviewer, and a build served from a subfolder as GitHub Pages would. No page errors.
 - Build: one JavaScript file of 2.02 MB (704 KB gzipped), up from 1.53 MB. Splitting the interview, cloud and studio sections into lazy-loaded chunks would cut the first load; not done yet.

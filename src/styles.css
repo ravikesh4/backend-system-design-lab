@@ -3316,29 +3316,12 @@ a.btn.iv-link {
 }
 
 /* ---------------- mock interviewer ---------------- */
-.ai-status {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-.chip.ok-chip {
-  background: #064e3b;
-  color: #bbf7d0;
-}
 .ai-row {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   align-items: center;
   margin: 6px 0;
-}
-.ai-row input {
-  min-width: 260px;
-  background: var(--panel2);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  padding: 5px 9px;
 }
 .chat {
   display: flex;

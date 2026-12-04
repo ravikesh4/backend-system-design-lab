@@ -1,5 +1,6 @@
 /**
- * Offline reviewer: compares practice notes with a question's reference answer without any AI.
+ * Simulated interviewer and reviewer: compares practice notes with a question's reference answer
+ * using rules written in code (no AI model, no network).
  * It looks for the system design concepts the reference uses, step by step, and picks follow-up
  * questions about the concepts the notes do not mention.
  */

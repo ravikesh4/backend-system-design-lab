@@ -87,9 +87,10 @@ interviews at Amazon/AWS, Google, Meta, Microsoft, Netflix and similar companies
   requirements, computed estimates, entities and API, high-level design, deep dives with options
   and the choice, follow-up questions and notes, linked to labs and studio examples.
 - **Practice**: a timed mock interview with a notes box per step (saved in the browser), then the
-  reference answer and the rubric. The **mock interviewer** asks follow-up questions and reviews
-  your notes: offline (concept coverage against the reference, no AI, nothing leaves the browser)
-  or with an AI model through the optional local server in [`server/`](server/README.md).
+  reference answer and the rubric. The **mock interviewer** is simulated by code: it asks
+  follow-up questions about the parts your notes miss, compares your answers with model answers,
+  and reviews your notes against the reference. No AI model is called and nothing leaves the
+  browser.
 - **Build it**: 12 coding exercises in JavaScript, checked by tests in a Web Worker: LRU cache,
   token bucket, backoff with jitter, sliding window, circuit breaker, consistent hashing, Bloom
   filter, Snowflake ids, geohash, vector clocks, Raft voting, count-min sketch with top-K.
@@ -123,14 +124,12 @@ Other scripts:
 | Command             | What it does                                                                                                                                                                                                                                                                                                   |
 | ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `npm run build`     | Typecheck and build a static site into `dist/`                                                                                                                                                                                                                                                                 |
-| `npm run smoke`     | Runs every action of every backend lab and every cloud service scenario, under every select setting, in Node, and checks that nothing throws, every packet points at a real node, and every lab has a complete explanation. Also simulates every studio example and all 5,940 guided-setup answer combinations, and checks every interview question, link and Q&A set, every build-it reference solution and starter, the low-level design code, incident drills, levels and prerequisites, and the offline reviewer |
+| `npm run smoke`     | Runs every action of every backend lab and every cloud service scenario, under every select setting, in Node, and checks that nothing throws, every packet points at a real node, and every lab has a complete explanation. Also simulates every studio example and all 5,940 guided-setup answer combinations, and checks every interview question, link and Q&A set, every build-it reference solution and starter, the low-level design code, incident drills, levels and prerequisites, and the simulated interviewer |
 | `npm run typecheck` | TypeScript only |
-| `npm run interviewer` | Optional AI mock interviewer server (see [`server/README.md`](server/README.md)) |
-| `npm run interviewer:test` | Self-test of that server against a fake AI provider |
 
 ## Deploy as a static site
 
-Everything except the optional interviewer server is static, so the build can be hosted on
+Everything is static (no server, no external API calls), so the build can be hosted on
 GitHub Pages, S3, Netlify or any file server. Build with relative paths so it works in a
 subfolder such as `https://<user>.github.io/<repo>/`:
 
@@ -385,7 +384,6 @@ backend-lab/
 │   ├── progress/          # levels, prerequisites and progress stored in the browser
 │   └── labs/              # one file per category; each lab = nodes + world + actions + view
 │       └── explain/       # long-form explanations per lab + what each component kind is
-├── server/                # optional mock interviewer server (no dependencies)
 └── scripts/smoke.ts       # headless test of everything (+ smoke-studio, smoke-interview, smoke-exercises, smoke-lld)
 ```
 
