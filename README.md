@@ -1,10 +1,43 @@
 # Backend Lab
 
+**Learn backend engineering and system design by watching it run.**
+
+**[▶ Open the live app](https://ravikesh4.github.io/backend-system-design-lab/)** · [Run it locally](#run-it) · [What is inside](#what-is-inside)
+
+[![Deploy to GitHub Pages](https://github.com/ravikesh4/backend-system-design-lab/actions/workflows/deploy.yml/badge.svg)](https://github.com/ravikesh4/backend-system-design-lab/actions/workflows/deploy.yml)
+[![GitHub stars](https://img.shields.io/github/stars/ravikesh4/backend-system-design-lab?style=social)](https://github.com/ravikesh4/backend-system-design-lab/stargazers)
+[![GitHub forks](https://img.shields.io/github/forks/ravikesh4/backend-system-design-lab?style=social)](https://github.com/ravikesh4/backend-system-design-lab/network/members)
+
+![A Redis cache lab: the request travels from the API server to Redis, gets a HIT, and the state panels show the key and its TTL](docs/screenshots/lab.png)
+
 See backend concepts working, step by step, in your browser. Each lab is a small
 live system (browser, API, Redis, database, queues, services…) drawn as a
 diagram. You click an action, the lab runs real logic, and every message,
 query and state change is recorded so you can replay it slowly, step through
 it, or jump to any point.
+
+Everything runs in the browser: no install, no account, no server and no AI calls. SQL runs on
+real SQLite compiled to WebAssembly; everything else is simulated in code.
+
+## What is inside
+
+| | |
+| --- | --- |
+| 🧩 **76 labs** | Caching, SQL indexes and query plans, transactions and isolation levels, replication, sharding, Kafka, Raft, distributed locks, auth (JWT, OAuth, sessions), web security, rate limiting, tail latency, GC pauses, SLOs, migrations, multi-tenancy… Each with levels, prerequisites, an explanation and interview questions. |
+| ☁️ **294 cloud services** | AWS, Azure and Google Cloud, each with an animated flow, a scale rating, when to use it and the alternatives. |
+| 🧱 **System Design Studio** | Combine services into a system, send traffic, inject failures (zone outage, slow database, retry storm) and watch it minute by minute. 26 worked examples from Instagram to IRCTC. |
+| 🎤 **Interview prep** | 41 design questions with full walkthroughs, timed practice with a simulated interviewer, 12 build-it coding exercises checked by tests, low-level design, API and design-doc reviews, incident drills, real postmortems, flashcards and a progress dashboard. |
+
+| System Design Studio: traffic and failures over time | Incident drill: find the root cause |
+| --- | --- |
+| ![Charts of traffic, failures, latency and autoscaling while a slow database and a retry storm hit the design](docs/screenshots/over-time.png) | ![Dashboards, logs and traces of an incident](docs/screenshots/incident.png) |
+| **Studio: an IRCTC Tatkal booking design** | **Build it: consistent hashing, checked by tests** |
+| ![The studio canvas with blocks, connections and load](docs/screenshots/studio.png) | ![A coding exercise with all tests passing](docs/screenshots/exercise.png) |
+
+If this helps you learn, a ⭐ helps other people find it. Issues and pull requests are welcome:
+a new lab is one file (see [Add a lab](#add-a-lab)).
+
+## Roadmap coverage
 
 76 labs: 53 cover 106 topics from the
 [roadmap.sh backend roadmap](https://roadmap.sh/backend) (topic list taken from
@@ -114,7 +147,8 @@ The research, gap analysis and task list are in [`docs/interview-plan.md`](docs/
 Node 20.19+ is required.
 
 ```sh
-cd backend-lab
+git clone https://github.com/ravikesh4/backend-system-design-lab.git
+cd backend-system-design-lab
 npm install
 npm run dev        # http://localhost:5180
 ```
@@ -130,17 +164,14 @@ Other scripts:
 ## Deploy as a static site
 
 Everything is static (no server, no external API calls), so the build can be hosted on
-GitHub Pages, S3, Netlify or any file server. Build with relative paths so it works in a
-subfolder such as `https://<user>.github.io/<repo>/`:
+GitHub Pages, S3, Netlify or any file server. `npm run build` writes `dist/` with relative paths,
+so it works at a domain root or in a subfolder such as `https://<user>.github.io/<repo>/`.
 
-```sh
-npx vite build --base=./      # output in dist/
-```
-
-For GitHub Pages: push `backend-lab` to a repository, add a workflow that runs `npm ci` and the
-build above, and publish `dist/` with the official `actions/upload-pages-artifact` and
-`actions/deploy-pages` actions (Settings → Pages → Source: GitHub Actions). Progress is stored in
-each visitor's browser. The build is one JavaScript file of about 2 MB (about 700 KB gzipped).
+This repository deploys itself: [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)
+type-checks, runs the smoke test, builds and publishes to GitHub Pages on every push to `main`.
+In a fork, open Settings → Pages, choose **GitHub Actions** as the source, and push.
+Progress is stored in each visitor's browser. The build is one JavaScript file of about 2 MB
+(about 700 KB gzipped).
 
 ## How to use a lab
 
@@ -162,7 +193,7 @@ each visitor's browser. The build is one JavaScript file of about 2 MB (about 70
    mistakes, key terms, the components in the diagram, and where it is used in real systems.
 9. **Click any box** on the diagram to see what that component is and what it does in this lab.
 
-The cache example from the request is lab 24, **Redis cache in front of a database**:
+A good first lab is 24, **Redis cache in front of a database**:
 POST a product (written to the SQL table), GET it (MISS → database → stored in
 Redis with a TTL), GET again (HIT from Redis, the database query count does not
 change), wait for the TTL to run out and GET again (MISS), or switch the write
