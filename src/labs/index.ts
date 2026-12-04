@@ -7,6 +7,7 @@ import { cachingLabs } from './caching';
 import { databaseScaleLabs } from './databases-scale';
 import { databaseLabs } from './databases';
 import { databaseLabs2 } from './databases2';
+import { performanceLabs } from './performance';
 import { bloomFilter, geoIndex, lsmTree, streamProcessing } from './data-processing';
 import { distributedLock, quorumKv, raft, uniqueIds } from './distributed';
 import { collabEditing, multiRegion, twoPhaseCommit } from './distributed2';
@@ -33,6 +34,7 @@ export const CATEGORIES = [
   'Authentication',
   'Web security',
   'Scaling & reliability',
+  'Performance',
   'Architecture',
   'Messaging',
   'Distributed systems',
@@ -43,7 +45,7 @@ export const CATEGORIES = [
   'AI in the backend',
 ];
 
-const all: Lab[] = [...internetLabs, ...apiLabs, ...databaseLabs, ...databaseScaleLabs, ...cachingLabs, ...authLabs, ...securityLabs, ...scalingLabs, ...architectureLabs, ...messagingLabs, ...realtimeSearchLabs, ...infraLabs, ...observabilityLabs, ...aiLabs, uniqueIds, quorumKv, raft, distributedLock, twoPhaseCommit, multiRegion, collabEditing, bloomFilter, streamProcessing, geoIndex, lsmTree, ...databaseLabs2];
+const all: Lab[] = [...internetLabs, ...apiLabs, ...databaseLabs, ...databaseScaleLabs, ...cachingLabs, ...authLabs, ...securityLabs, ...scalingLabs, ...architectureLabs, ...messagingLabs, ...realtimeSearchLabs, ...infraLabs, ...observabilityLabs, ...aiLabs, uniqueIds, quorumKv, raft, distributedLock, twoPhaseCommit, multiRegion, collabEditing, bloomFilter, streamProcessing, geoIndex, lsmTree, ...databaseLabs2, ...performanceLabs];
 
 const EXPLAIN = { ...internetApiExplain, ...databaseExplain, ...cachingAuthExplain, ...securityScalingExplain, ...systemsExplain, ...distributedExplain };
 

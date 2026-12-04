@@ -261,7 +261,7 @@ export const INCIDENTS: Incident[] = [
     rootCause: 'The new query-result cache has no maximum size, so retained memory grows until the heap is nearly full. The collector then runs long full compacting pauses that stop every thread for about 1.5 s; requests that arrive during a pause see that delay, which shows up as p99 spikes.',
     mitigate: ['Roll back or disable the cache with a feature flag; rolling restarts buy time.'],
     prevent: ['Bound in-process caches (max entries or bytes, LRU, TTL) or use an external cache.', 'Alert on heap after GC and GC pause time.', 'Load test long enough to reach steady-state memory.'],
-    labs: ['cache-eviction', 'observability'],
+    labs: ['cache-eviction', 'observability', 'gc-pauses'],
   },
   {
     id: 'poison-message',
