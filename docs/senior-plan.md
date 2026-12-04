@@ -1,0 +1,47 @@
+# From beginner to senior: plan for the next additions
+
+## Goal
+
+Close the gaps between "understands the concepts" and "thinks like a senior engineer": how systems
+behave over time and under failure, how to debug real incidents, being able to build the core
+algorithms, low-level and API design, ML system design, the deeper topics seniors are expected to
+know, a learning path with levels and progress, and an interviewer that asks follow-ups.
+
+## Decisions
+
+- **Stays a static site.** Everything new runs in the browser except the AI interviewer.
+- **AI interviewer:** a small optional Node server in `server/` that calls a model provider using
+  a key from environment variables (never in the browser bundle). Supported: any
+  OpenAI-compatible API (OpenAI, a local Ollama) and Anthropic. Without a server the practice page
+  uses an offline reviewer that checks your notes against the reference answer.
+- **Coding exercises** run in a Web Worker with a time limit, so user code cannot freeze the page.
+- **Time simulation** is a minute-by-minute model built on the existing capacity model.
+
+## Research used
+
+| Incident | Source | What happened |
+|---|---|---|
+| AWS S3, us-east-1, 28 Feb 2017 | [AWS summary](https://aws.amazon.com/message/41926/) | A playbook command to remove a few billing servers had a wrong input and removed far more, including index and placement subsystems; both needed full restarts that had not been done in years; about 4 hours until fully recovered. Fixes: tool removes capacity slowly with minimum-capacity safeguards; more cells. |
+| GitHub, 21 Oct 2018 | [GitHub post-incident analysis](https://github.blog/news-insights/company-news/oct21-post-incident-analysis/) | 43 seconds of lost connectivity let Orchestrator (Raft) fail MySQL primaries over to the West Coast; both sides had unreplicated writes; 24 h 11 min of degraded service while restoring from backups; data integrity chosen over availability. |
+| Cloudflare, 2 Jul 2019 | [Cloudflare blog](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/) | A WAF rule with a regular expression that backtracked enormously was pushed globally at once and exhausted HTTP-serving CPU; 27 minutes of outage. |
+| Roblox, 28–31 Oct 2021 | [Roblox return to service](https://corp.roblox.com/newsroom/2022/01/roblox-return-to-service-10-28-10-31-2021) | A new Consul streaming feature under heavy load caused contention, plus a pathological BoltDB performance issue; 73 hours down. |
+| Facebook, 4 Oct 2021 | [Meta engineering](https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/) | A maintenance command took down the whole backbone; a bug in the audit tool failed to stop it; DNS servers withdrew their BGP routes because they could not reach data centers; internal tools also failed; engineers had to go onsite. |
+| CrowdStrike, 19 Jul 2024 | [CrowdStrike preliminary PIR](https://www.crowdstrike.com/en-us/blog/falcon-content-update-preliminary-post-incident-report/) | A content update (Channel File 291) passed a buggy validator and caused an out-of-bounds read in the Windows sensor, crashing Windows hosts; reverted after 78 minutes; fix: staged (canary) rollout for content updates. |
+| AWS us-east-1, 19–20 Oct 2025 | [AWS summary](https://aws.amazon.com/message/101925/) | A latent race condition between two DNS Enactors left DynamoDB's regional endpoint with an empty DNS record; EC2's lease manager then entered congestive collapse; NLB health checks flapped; about 14.5 hours end to end. |
+
+## Tasks
+
+Status: ☐ to do · ☑ done. Commit after each group.
+
+- ☑ S1 Studio over time: traffic shapes, faults (zone outage, slow database, hot key, retry storm, cache flush, dependency outage), minute-by-minute model (autoscaling delay, backlog, cold starts, cache warm-up), charts, event log, minute scrubber on the diagram; smoke checks.
+- ☐ S2 Incidents: simulated dashboards, logs and traces with a root-cause question, hints, explanation and fix; postmortem library linked to labs.
+- ☐ S3 Build-it exercises: editor, Web Worker test runner, exercises with tests, hints and reference solutions; smoke runs every reference solution.
+- ☐ S4 Low-level design (classes, patterns, code sketch, follow-ups) and API design reviews with a checklist.
+- ☐ S5 ML system design: questions with framing, metrics, data, features, models, serving, evaluation and monitoring; ML cheat sheet; recommendation example in the studio.
+- ☐ S6 Database labs: MVCC and write skew, query plans with real SQLite EXPLAIN, change data capture, DynamoDB data modeling.
+- ☐ S7 Performance labs: latency budgets and tail latency, queueing and Little's law, thread pools vs event loops, garbage-collection pauses.
+- ☐ S8 Operations labs: SLOs and error budgets, capacity and cost planning, safe migrations (strangler fig, dual writes), multi-tenancy.
+- ☐ S9 Senior and staff skills: design docs, decision records, evolving legacy systems, with examples and a review checklist.
+- ☐ S10 Levels and prerequisites on every lab, question and exercise; progress dashboard with next steps.
+- ☐ S11 AI mock interviewer: optional server, provider adapters, practice-page integration, offline reviewer.
+- ☐ S12 Checks, browser pass, build, docs.

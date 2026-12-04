@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { parseStep } from "../cloud/flow";
 import { QUESTIONS as DESIGN_QUESTIONS } from "../interview/questions";
+import { TimeView } from "./TimeView";
 import type { Snapshot, Trace } from "../engine/types";
 import { Caption, PlayerBar, Timeline } from "../ui/Controls";
 import {
@@ -269,6 +270,7 @@ export function Studio({ open }: { open?: string }) {
   const [sel, setSel] = useState<Sel>(null);
   const [tab, setTab] = useState<"blocks" | "selected" | "about">("blocks");
   const [watch, setWatch] = useState(false);
+  const [overTime, setOverTime] = useState(false);
   const [why, setWhy] = useState<string[] | null>(null);
   const [flash, setFlash] = useState("");
   const designRef = useRef(design);
@@ -316,6 +318,7 @@ export function Studio({ open }: { open?: string }) {
       setWhy(whyList);
       setSel(null);
       setWatch(false);
+      setOverTime(false);
       setView("editor");
       setTab("about");
     },
@@ -506,6 +509,8 @@ export function Studio({ open }: { open?: string }) {
           canUndo={past.current.length > 0}
           setTab={setTab}
           setWatch={setWatch}
+          overTime={overTime}
+          setOverTime={setOverTime}
           select={select}
           edit={edit}
           undo={undo}
@@ -684,6 +689,8 @@ interface EditorProps {
   canUndo: boolean;
   setTab: (t: "blocks" | "selected" | "about") => void;
   setWatch: (b: boolean) => void;
+  overTime: boolean;
+  setOverTime: (b: boolean) => void;
   select: (s: Sel) => void;
   edit: Edit;
   undo: () => void;
@@ -763,21 +770,30 @@ function Editor(p: EditorProps) {
         <span className="grow" />
         <div className="seg big">
           <button
-            className={!p.watch ? "on" : ""}
-            onClick={() => p.setWatch(false)}
+            className={!p.watch && !p.overTime ? "on" : ""}
+            onClick={() => (p.setWatch(false), p.setOverTime(false))}
           >
             ✏️ Build
           </button>
           <button
-            className={p.watch ? "on" : ""}
-            onClick={() => p.setWatch(true)}
+            className={p.watch && !p.overTime ? "on" : ""}
+            onClick={() => (p.setWatch(true), p.setOverTime(false))}
           >
             ▶ Watch it run
+          </button>
+          <button
+            className={p.overTime ? "on" : ""}
+            onClick={() => (p.setOverTime(true), p.setWatch(false))}
+            title="Run the design minute by minute with traffic changes and faults"
+          >
+            ⏱ Over time
           </button>
         </div>
       </div>
 
-      {p.watch ? (
+      {p.overTime ? (
+        <TimeView design={design} />
+      ) : p.watch ? (
         <Watch design={design} sim={sim} template={template} />
       ) : (
         <div className="stage studio-stage">

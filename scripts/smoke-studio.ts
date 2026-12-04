@@ -9,6 +9,7 @@ import { BLOCK, optionOf } from "../src/studio/blocks";
 import { deployPlan } from "../src/studio/deploy";
 import { simulate, type Design } from "../src/studio/sim";
 import { TEMPLATES, templateDesign } from "../src/studio/templates";
+import { presets, runTimeline } from "../src/studio/timeline";
 import {
   autoJourney,
   deployJourney,
@@ -160,6 +161,19 @@ export function checkStudio(): StudioReport {
               `${t.id}/${j.name}: step uses missing block "${x}": ${line}`,
             );
       }
+    }
+    // over time: steady traffic must stay healthy; every preset must give finite numbers
+    const steady = runTimeline(d, { minutes: 30, shape: 'steady', retry: 'backoff', faults: [] });
+    if (steady.summary.badMinutes) out.failures.push(`${t.id}: ${steady.summary.badMinutes} bad minutes over time with no faults`);
+    for (const p of presets(d)) {
+      const tl = runTimeline(d, { minutes: 30, ...p.cfg });
+      out.designs++;
+      for (const m of tl.minutes) {
+        for (const [k, v] of Object.entries({ offered: m.offered, errorRate: m.errorRate, p50: m.p50, p99: m.p99, cost: m.costPerHour }))
+          if (!Number.isFinite(v) || v < 0) out.failures.push(`${t.id} over time "${p.name}" minute ${m.t}: ${k} = ${v}`);
+        if (m.errorRate > 1) out.failures.push(`${t.id} over time "${p.name}": error rate above 100%`);
+      }
+      for (const e of tl.events) if (/undefined|NaN/.test(e.text)) out.failures.push(`${t.id} over time event: ${e.text}`);
     }
     // much more traffic must still give finite numbers
     for (const f of [10, 100])
