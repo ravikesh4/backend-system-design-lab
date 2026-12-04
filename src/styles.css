@@ -3133,3 +3133,66 @@ a.btn.iv-link {
 .api-issues .small-p {
   margin: 3px 0 0;
 }
+
+/* ---------------- senior and staff ---------------- */
+.staff-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 10px;
+}
+.staff-example summary {
+  font-size: 13.5px;
+  margin: 8px 0;
+}
+.doc-example {
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 16px;
+  max-width: 860px;
+  line-height: 1.55;
+}
+.doc-example h4 {
+  margin: 0 0 2px;
+  font-size: 16px;
+}
+.doc-example h5,
+.adr h5 {
+  margin: 12px 0 4px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #93c5fd;
+}
+.doc-example p,
+.adr p {
+  margin: 0 0 6px;
+}
+.doc-example ul,
+.adr ul {
+  margin: 0 0 6px;
+  padding-left: 20px;
+}
+.adr-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 10px;
+  align-items: start;
+}
+.adr {
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 13px;
+}
+.adr-head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: flex-start;
+}
+.table-wrap.open {
+  max-height: none;
+}

@@ -11,6 +11,8 @@ import { INCIDENTS } from "../incidents/data";
 import { ExerciseList, ExercisePage } from "./Exercises";
 import { API_REVIEWS, LLD } from "../lld/data";
 import { ApiReviewPage, LldList, LldPage } from "./Lld";
+import { DOC_REVIEWS } from "../staff/data";
+import { StaffPage } from "./Staff";
 import { IncidentList, IncidentPage, Postmortems } from "./Incidents";
 import { Flashcards, Practice, QuestionBank, QuestionPage } from "./QuestionPages";
 import { Q_CATEGORIES, QUESTION, QUESTIONS } from "./questions";
@@ -23,6 +25,7 @@ const ALL_SECTIONS = [
   { id: "flashcards", icon: "🃏", name: "Flashcards" },
   { id: "exercises", icon: "🛠", name: "Build it (code)" },
   { id: "lld", icon: "🧩", name: "Low-level & API design" },
+  { id: "staff", icon: "🧭", name: "Senior & staff skills" },
   { id: "incidents", icon: "🚨", name: "Incident drills" },
   { id: "postmortems", icon: "📚", name: "Real postmortems" },
 ];
@@ -64,6 +67,11 @@ export function InterviewView({ sub, q }: { sub: string; q: string }) {
   if (page === "api") {
     const r = API_REVIEWS.find((x) => x.id === arg);
     return r ? <ApiReviewPage key={r.id} r={r} /> : <LldList />;
+  }
+  if (page === "staff") return <StaffPage />;
+  if (page === "doc") {
+    const r = DOC_REVIEWS.find((x) => x.id === arg);
+    return r ? <ApiReviewPage key={r.id} r={r} kind="doc" /> : <StaffPage />;
   }
   if (page === "incidents") return <IncidentList />;
   if (page === "incident") {
@@ -113,6 +121,14 @@ export function InterviewView({ sub, q }: { sub: string; q: string }) {
               finding problems.
             </span>
           </a>
+          <a className="iv-card hot" href="#/interview/staff">
+            <b>🧭 Senior and staff skills</b>
+            <span>
+              Design docs with a full example, doc reviews to practise,
+              decision records, techniques for legacy systems and a review
+              checklist.
+            </span>
+          </a>
           <a className="iv-card hot" href="#/interview/incidents">
             <b>🚨 Incident drills</b>
             <span>
@@ -155,7 +171,8 @@ export function InterviewNav({ sub, q }: { sub: string; q: string }) {
               (page === s.id ||
                 (page === "incident" && s.id === "incidents") ||
                 (page === "exercise" && s.id === "exercises") ||
-                (page === "api" && s.id === "lld")) &&
+                (page === "api" && s.id === "lld") ||
+                (page === "doc" && s.id === "staff")) &&
               !(s.id === "practice" && arg)
                 ? "on"
                 : ""

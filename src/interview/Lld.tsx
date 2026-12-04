@@ -277,7 +277,8 @@ function Marked({ r }: { r: ApiReview }) {
   return <pre className="bx-src api-src">{out}</pre>;
 }
 
-export function ApiReviewPage({ r }: { r: ApiReview }) {
+export function ApiReviewPage({ r, kind = 'api' }: { r: ApiReview; kind?: 'api' | 'doc' }) {
+  const doc = kind === 'doc';
   const [st, setSt] = useState(() => loadReview(r.id));
   const save = (next: ReviewState) => {
     setSt(next);
@@ -285,24 +286,26 @@ export function ApiReviewPage({ r }: { r: ApiReview }) {
   };
   const high = r.issues.map((i, n) => ({ i, n })).filter((x) => x.i.severity === 'high');
   return (
-    <Page crumb="API design review" title={`${r.icon} API review: ${r.title}`} summary={r.context}>
+    <Page crumb={doc ? 'Design doc review' : 'API design review'} title={`${r.icon} ${doc ? 'Review' : 'API review'}: ${r.title}`} summary={r.context}>
       <div className="q-meta">
         <span className={`chip lvl-${r.level.toLowerCase()}`}>{r.level}</span>
         <span className="chip">{r.issues.length} problems to find</span>
       </div>
       <section className="learn">
-        <h3>The proposed API</h3>
+        <h3>{doc ? 'The doc' : 'The proposed API'}</h3>
         {st.revealed ? <Marked r={r} /> : <pre className="bx-src api-src">{r.before}</pre>}
       </section>
       <section className="learn">
         <h3>Your review</h3>
         <p className="muted small">
-          Write down every problem you see and how you would fix it, as you would in a design review. Think about security, retries, data shape, performance and how the API will change.
+          {doc ? 'Write the comments you would leave on this doc: what is missing, what is risky, what you would ask the author to change.' : 'Write down every problem you see and how you would fix it, as you would in a design review. Think about security, retries, data shape, performance and how the API will change.'}
         </p>
-        <details className="hint">
-          <summary>Stuck? Open the API review checklist</summary>
-          <Checklist />
-        </details>
+        {!doc && (
+          <details className="hint">
+            <summary>Stuck? Open the API review checklist</summary>
+            <Checklist />
+          </details>
+        )}
         <textarea className="notes-box api-notes" value={st.notes} placeholder="1. …" onChange={(e) => save({ ...st, notes: e.target.value })} />
         {!st.revealed && (
           <div className="q-actions">
@@ -316,7 +319,7 @@ export function ApiReviewPage({ r }: { r: ApiReview }) {
         <>
           <section className="learn">
             <h3>The review</h3>
-            <p className="muted small">Tick the problems your notes caught. Numbers match the marks in the API above.</p>
+            <p className="muted small">Tick the problems your notes caught. Numbers match the marks in the {doc ? 'doc' : 'API'} above.</p>
             <div className="bx-sum ok">
               You caught {st.caught.length} of {r.issues.length} problems, {high.filter((x) => st.caught.includes(x.n)).length} of {high.length} high severity.
             </div>

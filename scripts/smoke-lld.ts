@@ -4,6 +4,7 @@
  */
 import { existsSync } from 'node:fs';
 import { API_REVIEWS, LLD } from '../src/lld/data';
+import { DOC_REVIEWS, LEGACY_MOVES, STAFF_QA } from '../src/staff/data';
 import { ElevatorSystem } from '../src/lld/code/elevator';
 import { BookingService, type SeatState, type Show } from '../src/lld/code/movie-booking';
 import { HourlyPricing, ParkingLot, Spot } from '../src/lld/code/parking-lot';
@@ -181,8 +182,10 @@ export function checkLld(): LldReport {
     if (d.question && !QUESTION.has(d.question)) f.push(`${where}: unknown question "${d.question}"`);
     for (const c of d.classes) for (const r of c.relations ?? []) if (!d.classes.some((x) => x.name === r.to)) f.push(`${where}: ${c.name} relates to unknown class ${r.to}`);
   }
-  for (const r of API_REVIEWS) {
-    const where = `api review ${r.id}`;
+  for (const m of LEGACY_MOVES) for (const l of m.labs) if (!labIds.has(l)) f.push(`legacy move ${m.name}: unknown lab "${l}"`);
+  if (STAFF_QA.length < 4 || STAFF_QA.some((x) => x.a.length < 80)) f.push('staff Q&A: need 4 questions with full answers');
+  for (const r of [...API_REVIEWS, ...DOC_REVIEWS]) {
+    const where = `review ${r.id}`;
     if (ids.has(r.id)) f.push(`${where}: duplicate id`);
     ids.add(r.id);
     if (r.issues.length < 4) f.push(`${where}: only ${r.issues.length} issues`);
@@ -192,7 +195,7 @@ export function checkLld(): LldReport {
     if (!r.issues.some((i) => i.severity === 'high')) f.push(`${where}: no high-severity issue`);
     for (const l of r.labs) if (!labIds.has(l)) f.push(`${where}: unknown lab "${l}"`);
   }
-  return { failures: f, designs: LLD.length, reviews: API_REVIEWS.length, scenarios };
+  return { failures: f, designs: LLD.length, reviews: API_REVIEWS.length + DOC_REVIEWS.length, scenarios };
 }
 
 if (process.argv[1]?.endsWith('smoke-lld.ts')) {
