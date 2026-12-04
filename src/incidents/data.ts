@@ -296,7 +296,7 @@ export const INCIDENTS: Incident[] = [
     rootCause: 'The producer added a new enum value without a compatible schema change. The indexer cannot deserialize that record, crashes, restarts and reads the same record again, a crash loop that stops all progress on the partition.',
     mitigate: ['Deploy an indexer that tolerates unknown values, or skip the offset and park the record for replay.'],
     prevent: ['Send records that fail repeatedly to a dead-letter topic instead of crashing.', 'Schema registry with compatibility checks in CI (backward and forward compatible changes).', 'Alert on consumer lag and on crash loops.'],
-    labs: ['kafka', 'message-queue'],
+    labs: ['kafka', 'message-queue', 'cdc'],
   },
   {
     id: 'cert-expiry',
