@@ -1,6 +1,6 @@
 # Backend Lab
 
-**Learn backend engineering and system design by watching it run.**
+**Learn backend engineering, system design and algorithms by watching them run.**
 
 **[▶ Open the live app](https://ravikesh4.github.io/backend-system-design-lab/)** · [Run it locally](#run-it) · [What is inside](#what-is-inside)
 
@@ -27,12 +27,15 @@ real SQLite compiled to WebAssembly; everything else is simulated in code.
 | ☁️ **294 cloud services** | AWS, Azure and Google Cloud, each with an animated flow, a scale rating, when to use it and the alternatives. |
 | 🧱 **System Design Studio** | Combine services into a system, send traffic, inject failures (zone outage, slow database, retry storm) and watch it minute by minute. 26 worked examples from Instagram to IRCTC. |
 | 🎤 **Interview prep** | 41 design questions with full walkthroughs, timed practice with a simulated interviewer, 12 build-it coding exercises checked by tests, low-level design, API and design-doc reviews, incident drills, real postmortems, flashcards and a progress dashboard. |
+| 🧮 **112 algorithms and coding problems** | 39 algorithms (sorting, searching, graphs, trees, dynamic programming, strings, backtracking, and AI/ML: k-means, KNN, gradient descent, attention, BPE, PageRank, A*, minimax), 11 coding-logic questions, 27 LeetCode, 18 HackerRank and 6 HackerEarth problems, and 11 company interview problems. Each runs step by step with the highlighted line, the variables and the data structures, and measures best vs worst case or brute force vs optimal. |
 
 | System Design Studio: traffic and failures over time | Incident drill: find the root cause |
 | --- | --- |
 | ![Charts of traffic, failures, latency and autoscaling while a slow database and a retry storm hit the design](docs/screenshots/over-time.png) | ![Dashboards, logs and traces of an incident](docs/screenshots/incident.png) |
 | **Studio: an IRCTC Tatkal booking design** | **Build it: consistent hashing, checked by tests** |
 | ![The studio canvas with blocks, connections and load](docs/screenshots/studio.png) | ![A coding exercise with all tests passing](docs/screenshots/exercise.png) |
+| **Algorithms: Dijkstra with a min-heap, line by line** | **Two Sum: brute force vs hash map, measured** |
+| ![Dijkstra's algorithm on a weighted graph with distances, the heap and the highlighted line of code](docs/screenshots/algorithm.png) | ![A table and chart of operation counts for growing n: quadratic for the pair loop, linear for the hash map](docs/screenshots/algorithm-compare.png) |
 
 If this helps you learn, a ⭐ helps other people find it. Issues and pull requests are welcome:
 a new lab is one file (see [Add a lab](#add-a-lab)).
@@ -144,6 +147,51 @@ interviews at Amazon/AWS, Google, Meta, Microsoft, Netflix and similar companies
 
 The research, gap analysis and task list are in [`docs/interview-plan.md`](docs/interview-plan.md).
 
+## Algorithms and coding interviews
+
+Switch the sidebar to **🧮 Algorithms** (or open `#/algo`). The sections come in this order:
+
+1. **Algorithms (39)**: sorting (bubble, selection, insertion, merge, quick, heap, counting, radix),
+   searching (linear, binary), graphs (BFS, DFS, Dijkstra, Bellman-Ford, topological sort,
+   union-find, minimum spanning tree), trees (BST, traversals, trie), dynamic programming
+   (Fibonacci three ways, knapsack, LCS, edit distance), strings (KMP, Rabin-Karp), backtracking
+   (N-Queens, permutations, subsets), and AI/ML (k-means, k-nearest neighbours, linear regression
+   with gradient descent, perceptron, cosine-similarity vector search, PageRank, minimax with
+   alpha-beta, A*, transformer attention, byte pair encoding).
+2. **Coding logic (11)**: FizzBuzz, palindromes, primes (sieve), GCD, anagrams, trailing zeroes,
+   missing number, power of two, single number and more.
+3. **LeetCode (27)**: Two Sum, 3Sum, Container With Most Water, Trapping Rain Water, Longest
+   Substring Without Repeating Characters, Valid Parentheses, Daily Temperatures, Search in Rotated
+   Sorted Array, linked lists, trees, Number of Islands, Course Schedule, Word Search, Coin Change,
+   Kadane, LIS, Merge Intervals and more, grouped by pattern.
+4. **HackerRank (18)**: the warm-up and interview-kit problems (Sales by Match, Counting Valleys,
+   New Year Chaos, Minimum Swaps 2, Sherlock and Anagrams, Ransom Note…).
+5. **HackerEarth (6)**: Monk problems on hashing, heaps and number theory, and basic programming.
+6. **Company interview questions (11)**: the pair-sum problem from the example coding interview
+   Google published, and problems that candidate reports and public lists name often for Meta,
+   Amazon and Microsoft (Minimum Remove to Make Valid Parentheses, Rotting Oranges, Merge k Sorted
+   Lists, LRU Cache…). A separate page says what each company publishes about its coding rounds,
+   kept apart from what candidates report, with sources.
+
+Every page has the problem in our own words with a link to the original, how to solve it, and
+the approaches with their time and space. Then:
+
+- **Step-by-step run**: press ▶ and watch the code run on the example input. The current line is
+  highlighted, the variables and operation counters update, and the data structures are drawn as
+  they change: arrays and bar charts, hash maps, stacks and queues, grids, graphs, trees, linked
+  lists, heaps and scatter plots. Edit the input or pick a best case, worst case or random input.
+- **Compare**: runs the same code (without drawing) on inputs of growing size and counts the work,
+  so you can see best vs worst case for an algorithm, or brute force vs optimal for a problem,
+  as a table, a chart and a "doubling n multiplies the work by…" reading.
+- **Why it works**: the reasoning behind the better approach, follow-up questions, edge cases and
+  where it is used in real systems.
+- **Write it yourself**: your JavaScript runs against the examples in a Web Worker.
+
+The code you see is the code that runs. Each solution is written once with recording calls on
+their own lines; those lines are hidden from the displayed code, and the smoke test runs the
+displayed code to check every example. Problem statements are paraphrased; this is a curated set,
+not every problem on those sites. Details: [`docs/algo-plan.md`](docs/algo-plan.md).
+
 ## Run it
 
 Node 20.19+ is required.
@@ -160,7 +208,7 @@ Other scripts:
 | Command             | What it does                                                                                                                                                                                                                                                                                                   |
 | ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `npm run build`     | Typecheck and build a static site into `dist/`                                                                                                                                                                                                                                                                 |
-| `npm run smoke`     | Runs every action of every backend lab and every cloud service scenario, under every select setting, in Node, and checks that nothing throws, every packet points at a real node, and every lab has a complete explanation. Also simulates every studio example and all 5,940 guided-setup answer combinations, and checks every interview question, link and Q&A set, every build-it reference solution and starter, the low-level design code, incident drills, levels and prerequisites, and the simulated interviewer |
+| `npm run smoke`     | Runs every action of every backend lab and every cloud service scenario, under every select setting, in Node, and checks that nothing throws, every packet points at a real node, and every lab has a complete explanation. Also simulates every studio example and all 5,940 guided-setup answer combinations, and checks every interview question, link and Q&A set, every build-it reference solution and starter, the low-level design code, incident drills, levels and prerequisites, and the simulated interviewer. For the algorithms section it runs the displayed code of every approach on every example, checks that approaches agree on random inputs, and runs every best/worst-case measurement |
 | `npm run typecheck` | TypeScript only |
 
 ## Deploy as a static site
@@ -213,6 +261,8 @@ Everything runs in the browser; no Docker, Redis or Postgres install is needed.
   encoding, inverted-index search and cosine similarity are real algorithms.
   Build-it exercises run your JavaScript against real tests in a Web Worker, and the
   low-level design code shown on the pages is the TypeScript that the smoke test runs.
+  Every algorithm and coding solution is real JavaScript running on your input; the step
+  counts in the comparisons are measured, not estimated.
 - **Simulated:** the network, latencies (shown as "+ms" per step), other
   machines (replicas, shards, Kafka partitions, pods, CDN edges), and outside
   services (payment providers, Google OAuth, LLMs). Redis is an in-memory
@@ -415,9 +465,11 @@ backend-lab/
 │   ├── lld/               # low-level designs, API reviews; lld/code/ is the TypeScript shown on the pages
 │   ├── staff/             # design docs, doc reviews, ADRs, legacy-system techniques
 │   ├── progress/          # levels, prerequisites and progress stored in the browser
+│   ├── algo/              # algorithms and coding problems: step recorder, views, run/compare, pages
+│   │   └── content/       # one file per group: sorting, graphs, dp, ai, logic, leetcode-a/b, hackerrank…
 │   └── labs/              # one file per category; each lab = nodes + world + actions + view
 │       └── explain/       # long-form explanations per lab + what each component kind is
-└── scripts/smoke.ts       # headless test of everything (+ smoke-studio, smoke-interview, smoke-exercises, smoke-lld)
+└── scripts/smoke.ts       # headless test of everything (+ smoke-studio, smoke-interview, smoke-exercises, smoke-lld, smoke-algo)
 ```
 
 ## Add a lab

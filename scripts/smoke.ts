@@ -9,6 +9,7 @@ import type { Input, Lab } from '../src/engine/types';
 import { labs } from '../src/labs';
 import { COMPONENTS } from '../src/labs/explain/components';
 import { SERVICES } from '../src/cloud/services';
+import { checkAlgo } from './smoke-algo';
 import { checkExercises } from './smoke-exercises';
 import { checkInterview } from './smoke-interview';
 import { checkLld } from './smoke-lld';
@@ -86,9 +87,14 @@ const studio = only ? null : checkStudio();
 const iv = only ? null : checkInterview();
 const ex = only ? null : await checkExercises();
 const lld = only ? null : checkLld();
+const algo = only ? null : await checkAlgo();
 if (lld) {
   for (const x of lld.failures.slice(0, 40)) console.error(`✖ ${x}`);
   failures += lld.failures.length;
+}
+if (algo) {
+  for (const x of algo.failures.slice(0, 40)) console.error(`✖ ${x}`);
+  failures += algo.failures.length;
 }
 if (ex) {
   for (const x of ex.failures.slice(0, 40)) console.error(`✖ ${x}`);
@@ -106,5 +112,6 @@ console.log(`\n${labs.length} backend labs + ${cloudLabs.length} cloud services,
 if (studio) console.log(`studio: ${studio.designs} designs simulated (${studio.guided} guided-setup answer combinations), ${studio.traces} animations, ${studio.steps} steps`);
 if (iv) console.log(`interview: ${iv.questions} design questions, ${iv.labQA} lab Q&A, ${iv.cloudQA} cloud Q&A, ${iv.incidents} incident drills, ${iv.postmortems} postmortems`);
 if (ex) console.log(`build it: ${ex.exercises} exercises, ${ex.tests} tests run against every reference solution and starter`);
+if (algo) console.log(`algorithms: ${algo.items} items (${Object.entries(algo.bySection).map(([k, v]) => `${k} ${v}`).join(', ')}), ${algo.approaches} approaches, ${algo.runs} checked runs, ${algo.frames} recorded steps`);
 if (lld) console.log(`low-level design: ${lld.designs} designs (${lld.scenarios} code scenarios), ${lld.reviews} API and design doc reviews`);
 process.exit(failures ? 1 : 0);

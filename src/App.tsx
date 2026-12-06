@@ -5,6 +5,8 @@ import type { Provider } from "./cloud/types";
 import { CloudHome, CloudNav, ComparePage, ServicePage } from "./cloud/ui";
 import { CATEGORIES, labs } from "./labs";
 import { InterviewNav, InterviewView } from "./interview/Interview";
+import { AlgoNav, AlgoView } from "./algo/Page";
+import { ITEMS as ALGO_ITEMS } from "./algo";
 import { Studio } from "./studio/Studio";
 import { LabView } from "./ui/LabView";
 import { LAB_LEVEL } from "./progress/levels";
@@ -29,6 +31,8 @@ export function App() {
   const isub = interview ? path.replace(/^interview\/?/, "") : "";
   const cloud = path === "cloud" || path.startsWith("cloud/");
   const sub = cloud ? path.replace(/^cloud\/?/, "") : "";
+  const algo = path === "algo" || path.startsWith("algo/");
+  const asub = algo ? path.replace(/^algo\/?/, "") : "";
   const lab =
     labs.find((l) => l.id === path) ??
     labs.find((l) => l.id === "cache-aside") ??
@@ -47,7 +51,8 @@ export function App() {
   );
 
   let main;
-  if (interview) main = <InterviewView sub={isub} q={q} />;
+  if (algo) main = <AlgoView sub={asub} q={q} />;
+  else if (interview) main = <InterviewView sub={isub} q={q} />;
   else if (!cloud) main = <LabView key={lab.id} lab={lab} />;
   else if (sub === "studio" || sub.startsWith("studio/"))
     main = <Studio open={sub.slice(7) || undefined} />;
@@ -68,12 +73,14 @@ export function App() {
   return (
     <div className="app">
       <nav className="sidebar">
-        <a className="brand" href={interview ? "#/interview" : cloud ? "#/cloud" : `#/${labs[0].id}`}>
+        <a className="brand" href={algo ? "#/algo" : interview ? "#/interview" : cloud ? "#/cloud" : `#/${labs[0].id}`}>
           <span className="logo">🧪</span>
           <span>
             <b>Backend Lab</b>
             <small>
-              {interview
+              {algo
+                ? `${ALGO_ITEMS.length} algorithms and coding problems`
+                : interview
                 ? "System design interview prep"
                 : cloud
                 ? `${SERVICES.length} cloud services · AWS, Azure, GCP`
@@ -82,7 +89,7 @@ export function App() {
           </span>
         </a>
         <div className="modes">
-          <a className={cloud || interview ? "" : "on"} href="#/cache-aside">
+          <a className={cloud || interview || algo ? "" : "on"} href="#/cache-aside">
             🧩 Backend concepts
           </a>
           <a className={cloud ? "on" : ""} href="#/cloud">
@@ -91,11 +98,16 @@ export function App() {
           <a className={interview ? "on" : ""} href="#/interview">
             🎤 Interview prep
           </a>
+          <a className={algo ? "on" : ""} href="#/algo">
+            🧮 Algorithms
+          </a>
         </div>
         <input
           className="search"
           placeholder={
-            interview
+            algo
+              ? "Search: binary search, two sum, dp…"
+              : interview
               ? "Search questions: feed, chat, payments…"
               : cloud
               ? "Search: s3, queue, kubernetes…"
@@ -104,7 +116,9 @@ export function App() {
           value={q}
           onChange={(e) => setQ(e.target.value)}
         />
-        {interview ? (
+        {algo ? (
+          <AlgoNav sub={asub} q={q} />
+        ) : interview ? (
           <InterviewNav sub={isub} q={q} />
         ) : cloud ? (
           <>

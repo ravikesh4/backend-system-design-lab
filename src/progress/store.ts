@@ -65,7 +65,7 @@ export function loadProgress(): Progress {
 }
 
 /** Every key this app writes, for export, import and reset. */
-const OWN = /^(bl-|iv-|ex-|api-review-|backend-lab\.)/;
+const OWN = /^(bl-|iv-|ex-|api-review-|algo-|backend-lab\.)/;
 export function exportProgress(): string {
   const out: Record<string, string> = {};
   for (let k = 0; k < localStorage.length; k++) {

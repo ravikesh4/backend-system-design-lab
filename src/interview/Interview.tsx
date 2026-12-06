@@ -1,3 +1,4 @@
+import { ITEMS as ALGO_ITEMS } from "../algo";
 import {
   CheatSheets,
   Companies,
@@ -122,6 +123,14 @@ export function InterviewView({ sub, q }: { sub: string; q: string }) {
               {EXERCISES.length} coding exercises checked by tests in your
               browser: LRU cache, rate limiters, consistent hashing, Bloom
               filter, Raft voting and more.
+            </span>
+          </a>
+          <a className="iv-card hot" href="#/algo">
+            <b>🧮 Algorithms and coding rounds</b>
+            <span>
+              {ALGO_ITEMS.length} algorithms and LeetCode, HackerRank and
+              HackerEarth problems, animated line by line, with brute force vs
+              optimal measured on the same inputs.
             </span>
           </a>
           <a className="iv-card hot" href="#/interview/lld">
