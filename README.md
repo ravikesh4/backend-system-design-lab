@@ -37,6 +37,8 @@ real SQLite compiled to WebAssembly; everything else is simulated in code.
 If this helps you learn, a ⭐ helps other people find it. Issues and pull requests are welcome:
 a new lab is one file (see [Add a lab](#add-a-lab)).
 
+Released under the [MIT License](LICENSE).
+
 ## Roadmap coverage
 
 76 labs: 53 cover 106 topics from the
